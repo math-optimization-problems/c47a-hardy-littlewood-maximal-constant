@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound on the 2D Centered Hardy-Littlewood Maximal Constant (C_47 <= 3589013 / 1000000)"
+  description: >-
+    Unconditional Lean 4.36.0 and Mathlib v4.36.0 formalization proving the weak-type
+    (1, 1) upper bound C_47 <= 3589013 / 1000000 = 3.589013 for the centered
+    Hardy-Littlewood maximal operator associated to axis-parallel squares in R^2
+    (teorth/optimizationproblems constant 47a). Adapts Lin's partial-balayage
+    comparison principle and the truncated radial power plus cubic B-spline
+    kernel constructed by Tomar within Lin's kernel family (alpha = 47/40,
+    R = 33/20), refined to grid spacing h = 1/64, using
+    exact rational Bernstein subdivision for pointwise operator/nonnegativity/
+    obstacle bounds and explicit integration with rational power bounds and
+    integer comparison for the L^1 mass bound (MassCert).
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.FA"
+  msc2020:
+    - "42B25"
+    - "26D15"
+
+sources:
+  - title: "A remark on the centered n-dimensional Hardy-Littlewood maximal function"
+    authors:
+      - "Jose M. Aldaz"
+    id: "doi:10.1023/a:1022497305532"
+    type: "paper"
+    location: "Czechoslovak Mathematical Journal 50 (2000), no. 1, 103-112"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Early dimension-general bounds for the centered Hardy-Littlewood maximal function."
+  - title: "The best constant for the centered Hardy-Littlewood maximal inequality"
+    authors:
+      - "Antonios D. Melas"
+    id: "doi:10.4007/annals.2003.157.647"
+    type: "paper"
+    location: "Annals of Mathematics (2) 157 (2003), no. 2, 647-688"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Determines the exact 1D constant c_1 = (11 + sqrt(61)) / 12."
+  - title: "The weak type (1,1) bounds for the maximal function associated to cubes grow to infinity with the dimension"
+    authors:
+      - "Jose M. Aldaz"
+    id: "doi:10.4007/annals.2011.173.2.10"
+    type: "paper"
+    location: "Annals of Mathematics (2) 173 (2011), no. 2, 1013-1023"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Defines the centered cube weak-type (1, 1) constants c_d and proves c_d -> infty."
+  - title: "Bounds 1.6855 and 3.879 for the planar centred Hardy-Littlewood maximal constant over squares"
+    authors:
+      - "Yongxi Lin"
+    id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-19-000002&version=2"
+    type: "other"
+    location: "https://github.com/CoolRmal/centered-maximal-constant (commit 8e1ee3d)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the partial-balayage comparison principle and proves the
+      registered Lean bound 3.879 ([Lin2026], PALOMAR-2026-09-19-000002 v2).
+      A later alpha = 6/5 kernel by Lin gave < 3.616 (Lean build passed, Comparator check incomplete)
+      and < 3.615749 (interval check), as reported in [Tom2026].
+  - title: "Bounds for the weak type (1,1) constant of the centred maximal operator over squares"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.23716077"
+    type: "paper"
+    location: "Zenodo preprint (2026)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Constructs and verifies a specific truncated radial power plus cubic B-spline
+      kernel (alpha = 47/40, R = 33/20, h = 1/32) within Lin's kernel comparison
+      framework yielding c_2 <= 3.59123* (Theorem 1.2),
+      and also reports interval verification (< 3.615749) and ref. [10] (< 3.616)
+      for Lin's alpha = 6/5 kernel ([Tom2026]).
+  - title: "A rigorous bound for the centered square maximal operator (c_2 < 3590869/1000000)"
+    authors:
+      - "Will Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c47-upper"
+    type: "other"
+    location: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c47-upper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior tabulated candidate upper bound c_2 < 3590869/1000000 = 3.590869* ([Kir2026])."
+  - title: "Re-optimised spline-plus-radial upper-bound certificate for the centered square maximal operator: C_47 <= 1149/320 = 3.590625"
+    authors:
+      - "Ricardo Pinho"
+    id: "https://github.com/rpinho/math-certificates/tree/839b9b01769dd76129d36a7e8e9b93f96b577b10/c47/upper-round1"
+    type: "other"
+    location: "https://github.com/rpinho/math-certificates/tree/839b9b01769dd76129d36a7e8e9b93f96b577b10/c47/upper-round1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior tabulated candidate upper bound C_47 <= 1149/320 = 3.590625* ([Pinho2026c])."
+  - title: "Optimization Problems: Constant 47a (2D Centered Hardy-Littlewood Maximal Constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/47a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/47a.md"
+    relationship: "background"
+    note: "Reference registry entry tracking bounds on the 2D centered square maximal constant C_47."
+
+related_formalizations:
+  - id: "PALOMAR-2026-09-19-000002"
+    relationship: "builds-on"
+    note: >-
+      Earlier Lean 4 formalization of the partial-balayage comparison principle
+      and the registered 3.879 upper bound (version 2, commit 8e1ee3d at
+      https://github.com/CoolRmal/centered-maximal-constant); our formalization
+      adopts the comparison principle with Tomar's spline-plus-radial kernel
+      family refined to grid spacing h = 1/64.
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical optimization constructed the radial-plus-diamond
+        balayage potential barrier kernel kCand and Bernstein subdivision
+        certificates outside Lean; separately, AI-assisted Lean 4.36.0
+        formalization and tactic synthesis proved the balayage potential
+        theory reduction, exact rational Bernstein pointwise operator/
+        nonnegativity/obstacle certificates (16 operator shards), and explicit
+        integration + rational power-bound integer checks for MassCert.
+
+status:
+  scope: >-
+    Unconditionally proves solution : C47aHardyLittlewoodUB.TargetStatement in Lean 4.36.0
+    with Mathlib v4.36.0: IsWeakType11Const (3589013 / 1000000) and C_47 <= 3589013 / 1000000.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None. Challenge.lean states the centered square Hardy-Littlewood maximal operator M2,
+    weak-type (1, 1) admissibility IsWeakType11Const, and infimum C_47 directly over
+    Mathlib Lebesgue measure on R x R.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.
