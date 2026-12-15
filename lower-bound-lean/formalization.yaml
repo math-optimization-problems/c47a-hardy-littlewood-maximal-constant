@@ -40,7 +40,7 @@ sources:
       Adapts Lin's periodic weighted-lattice construction and
       truncation-and-smearing argument for the lower bound. The 7,205-atom
       certificate and Lean 4.36.0 proof of c_2 >= 17080333 / 10000000 are
-      presented for the first time in this formalization (no shared Lean code).
+      supplied directly in this repository (no shared Lean code).
   - title: "A remark on the centered n-dimensional Hardy-Littlewood maximal function"
     authors:
       - "J. M. Aldaz"
