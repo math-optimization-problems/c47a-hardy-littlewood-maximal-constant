@@ -38,7 +38,9 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Adapts Lin's periodic weighted-lattice construction and
-      truncation-and-smearing argument (proving c_2 >= 1.6855 and c_2 <= 3.879).
+      truncation-and-smearing argument for the lower bound. The 7,205-atom
+      certificate and Lean 4.36.0 proof of c_2 >= 17080333 / 10000000 are
+      presented for the first time in this formalization (no shared Lean code).
   - title: "A remark on the centered n-dimensional Hardy-Littlewood maximal function"
     authors:
       - "J. M. Aldaz"
@@ -111,9 +113,9 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Candidate lower bound c_2 > 1.70700905654228802* (limited independent verification on teorth)."
-  - title: "Candidate periodic lower-bound certificate for the planar centered square maximal constant"
+  - title: "An Improved Explicit Lower Bound for the Centered Planar Square Hardy-Littlewood Maximal Constant (C_47a > 1.707175791470)"
     authors:
-      - "M. Kawane"
+      - "Reid Ryo Kawane"
     id: "doi:10.5281/zenodo.25139858"
     type: "other"
     location: "https://doi.org/10.5281/zenodo.25139858"
