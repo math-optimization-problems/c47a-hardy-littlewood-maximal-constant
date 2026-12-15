@@ -24,7 +24,7 @@ The package contains 25 `.lean` files; the proof uses 23 modules (excluding `Cha
 1. `C47aHardyLittlewood.weakType11_ge_17080333_10000000`: every admissible weak-type $(1, 1)$ constant $c$ for `M2` on $L^1(\mathbb{R}^2)$ satisfies $17080333 / 10000000 \le c$.
 2. `C47aHardyLittlewood.c47_ge_17080333_10000000`: $17080333 / 10000000 \le C_{47}$, with nonemptiness of `{c | IsWeakType11Const c}` proved via Vitali covering (`isWeakType11Const_16`).
 
-For any integer $K \ge 10$, smearing the $K \times K$ periodic tiling of the 7,205 atoms onto uniform boxes of radius $\varepsilon = 1 / (32 S^2 R_{\max})$ (where $S = 10^{14}$ and $R_{\max} = 3 \times 10^{14}$) produces an integrable test function whose level set $\{M_2 f \ge 1\}$ contains the $(K - 6)(K - 7)$ interior period cells, yielding
+For any integer $K \ge 10$, smearing the $K \times K$ periodic tiling of the 7,205 atoms onto uniform boxes of radius $\varepsilon = 1 / (32 S^2 R_{\max})$ (where $S = 10^{14}$ and $R_{\max} = 3 \times 10^{14}$) produces an integrable test function whose level set $\{M_2 f \ge 1\}$ contains the 50,137 certified disjoint rectangles inside each of the $(K - 6)(K - 7)$ counted interior period cells, so it intersects each counted interior cell in an area of at least $A / S^2$, yielding
 
 $$(K - 6)(K - 7)\frac{A}{S^2} \le c K^2 \frac{M}{S}, \qquad c \ge \left(1 - \frac{6}{K}\right)\left(1 - \frac{7}{K}\right)\frac{A}{SM},$$
 
