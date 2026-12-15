@@ -2,21 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Lower Bound C_47a >= 17080333/10000000 on the 2D Centered Hardy-Littlewood Maximal Constant"
+  name: "A Lower Bound for the 2D Centered Hardy-Littlewood Maximal Constant"
   description: >-
-    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
-    rational lower bound C_47a := c_2 >= 17080333 / 10000000 = 1.7080333 for the
-    optimal weak-type (1, 1) constant of the 2D centered Hardy-Littlewood
-    maximal operator associated to axis-parallel squares
-    (teorth/optimizationproblems constant 47a), improving Lin (2026, 1.6855),
-    Tomar (2026, 1.7027237335), Weill (2026, > 1.706915*), Pinho (2026,
-    > 1.70700885*), Feng (2026, > 1.70700905654208317*), and Sparks (2026,
-    > 1.70700905654228802*). Adapts the periodic
-    weighted-lattice and box-smearing tiling methodology of Lin (2026,
-    PALOMAR-2026-09-19-000002), independently formalized from scratch in Lean
-    4.36.0 with a newly constructed 7,205-atom periodic measure, 22,471 strict
-    witness squares, and 50,137 pairwise-disjoint covered rectangles under
-    standard axioms [propext, Classical.choice, Quot.sound].
+    We prove in Lean 4 that the optimal weak-type (1, 1) constant for the
+    centered Hardy-Littlewood maximal operator over axis-parallel squares in the
+    plane satisfies c_2 >= 17080333 / 10000000 = 1.7080333
+    (teorth/optimizationproblems entry 47a). Adapting Lin's periodic weighted
+    lattice and box-smearing tiling argument, a finite natural-number
+    certificate with 7,205 weighted atoms, 22,471 box-and-radius witnesses, and
+    50,137 disjoint rectangles establishes the covered area of a fundamental
+    cell, and finite K x K periodic truncations yield the lower bound for
+    integrable functions.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -41,22 +37,17 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Substantive upstream source [Lin2026] introducing the periodic
-      weighted-lattice and truncation-and-smearing lower-bound framework
-      (proving c_2 >= 1.6855). This formalization independently develops from
-      scratch (zero shared code) the box-smeared K x K periodic tiling bridge
-      and Vitali nonemptiness proof (IsWeakType11Const 16), and newly constructs
-      and verifies a 7,205-atom, 22,471-witness, 50,137-rectangle exact integer
-      certificate proving C_47 >= 17080333 / 10000000 = 1.7080333.
+      Adapts Lin's periodic weighted-lattice construction and
+      truncation-and-smearing argument (proving c_2 >= 1.6855 and c_2 <= 3.879).
   - title: "A remark on the centered n-dimensional Hardy-Littlewood maximal function"
     authors:
-      - "Jose M. Aldaz"
+      - "J. M. Aldaz"
     id: "doi:10.1023/a:1022497305532"
     type: "paper"
     location: "Czechoslovak Mathematical Journal 50 (2000), no. 1, 103-112; Proposition 1.4"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Early dimension-general lower bound giving c_2 >= 3/4 - sqrt(2)/4 + sqrt(6)/2 approx. 1.62119."
+    note: "Proposition 1.4 gives c_2 >= 3/4 - sqrt(2)/4 + sqrt(6)/2 approx. 1.62119."
   - title: "The best constant for the centered Hardy-Littlewood maximal inequality"
     authors:
       - "Antonios D. Melas"
@@ -68,7 +59,7 @@ sources:
     note: "Determines the exact 1D constant c_1 = (11 + sqrt(61)) / 12."
   - title: "The weak type (1,1) bounds for the maximal function associated to cubes grow to infinity with the dimension"
     authors:
-      - "Jose M. Aldaz"
+      - "J. M. Aldaz"
     id: "doi:10.4007/annals.2011.173.2.10"
     type: "paper"
     location: "Annals of Mathematics (2) 173 (2011), no. 2, 1013-1023"
@@ -83,7 +74,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.23716077"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Theorem 1.3, Section 6, Lemmas 6.1-6.2: refined periodic weighted-atom lower bound reaching c_2 >= 1.7027237335 ([Tom2026])."
+    note: "Refined periodic weighted-atom lower bound reaching c_2 >= 1.7027237335."
   - title: "A lower bound 1.7069150840375 for the centred maximal constant over squares"
     authors:
       - "Charles Weill"
@@ -92,7 +83,7 @@ sources:
     location: "https://github.com/cweill/c47-lower-bound/tree/0f9cffe50585f3d41cac46055f739dba47931c71"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "3,537-atom periodic measure achieving c_2 > 1.7069150840375*."
+    note: "Candidate lower bound c_2 > 1.7069150840375* (3,537-atom periodic measure; limited independent verification on teorth)."
   - title: "3,537-atom candidate certificate for the centred maximal constant over squares, round 10"
     authors:
       - "Ricardo Pinho"
@@ -101,7 +92,7 @@ sources:
     location: "https://github.com/rpinho/math-certificates/tree/b0305555150c667fff78de0436c8066015c0065a/c47/round10"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Witness-rectangle refinement of Weill's measure achieving c_2 > 1.7070088508278* ([Pinho2026d])."
+    note: "Candidate lower bound c_2 > 1.7070088508278* (limited independent verification on teorth)."
   - title: "An explicit finite lower bound for the centered square maximal constant"
     authors:
       - "Kairui Feng"
@@ -110,7 +101,7 @@ sources:
     location: "https://github.com/kelvinfkr/tao-47a-certificate-20261207/tree/8cf3777299042de46421569f180ca9e71fb72ed9"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Prior tabulated lower bound c_2 > 1.70700905654208317* ([Feng2026c])."
+    note: "Candidate lower bound c_2 > 1.70700905654208317* (limited independent verification on teorth)."
   - title: "A strict finite lower-bound refinement for the centered square maximal operator"
     authors:
       - "Zach Sparks"
@@ -119,25 +110,45 @@ sources:
     location: "https://github.com/zpsparks2026/optimizationproblems/tree/81f76a25985162b2a9c2732401f774a888988f4e/falsifai-research/c47a-centered-maximal"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Prior tabulated candidate lower bound c_2 > 1.70700905654228802* ([Sparks2026c47])."
+    note: "Candidate lower bound c_2 > 1.70700905654228802* (limited independent verification on teorth)."
+  - title: "Candidate periodic lower-bound certificate for the planar centered square maximal constant"
+    authors:
+      - "M. Kawane"
+    id: "doi:10.5281/zenodo.25139858"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.25139858"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Candidate lower bound c_2 > 1.707175791470* (limited independent verification on teorth)."
   - title: "Optimization Problems: Constant 47a (Centered Hardy-Littlewood maximal constant in dimension 2)"
     contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
       - name: "Terence Tao"
         role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/47a.html"
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/47a.md"
     relationship: "background"
-    note: "Public problem table defining C_47 := c_2 and recording upper and lower bounds."
+    note: "Public problem table defining C_47 := c_2 and tracking upper and lower bounds."
 
-related_formalizations: []
+related_formalizations:
+  - id: "PALOMAR-2026-09-19-000002"
+    relationship: "adapts"
+    note: >-
+      Prior Palomar Lean formalization by Yongxi Lin (version 2) establishing
+      c_2 >= 1.6855 via periodic weighted-lattice truncation and box smearing.
+      This submission adapts that mathematical framework with a different Lean
+      implementation (no shared Lean code) and a 7,205-atom, 22,471-witness,
+      50,137-rectangle certificate improving the bound to 17080333 / 10000000.
 
 status:
   scope: >-
-    Complete formal proof of solution : C47aHardyLittlewood.TargetStatement on
-    Mathlib v4.36.0 using only [propext, Classical.choice, Quot.sound], with no
-    sorry in the proof development (excluding the Comparator placeholder in
-    Challenge.lean).
+    Proof of solution : C47aHardyLittlewood.TargetStatement on Mathlib v4.36.0.
+    The sorry_count of 0 excludes the deliberate Comparator placeholder in
+    Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -159,24 +170,20 @@ automation:
     - method: "agent"
       prompting_notes: >-
         Offline numerical search constructed the 7,205-atom periodic
-        distribution and witness rectangles outside Lean; separately,
-        AI-assisted Lean 4.36.0 formalization and tactic synthesis built the
-        exact integer grid geometry, coalescing disjoint-rectangle cover
-        verifiers, Vitali covering nonemptiness, and periodic tiling bridge
-        (using decide +kernel, decide, simp, positivity, linarith, omega,
-        nlinarith, ring, field_simp, and norm_num).
+        distribution, box-and-radius witnesses, and disjoint rectangle cover
+        outside Lean (search scripts not included). AI tools assisted with
+        drafting and revising the Lean 4.36.0 proof modules.
 
 fidelity:
   divergences: >-
-    No hidden hypotheses relative to c_2 in Aldaz (2011) and
-    teorth/optimizationproblems constants/47a.md. Challenge.lean encodes
-    closedSquare, M2, IsWeakType11Const, and C_47 directly over L^1(R^2) with
-    Lebesgue measure, and nonemptiness is proved explicitly via Vitali covering
-    (IsWeakType11Const 16). Limitation: C_47 >= 1.7080333 remains well below
-    known upper bounds (about 3.59) and does not determine the exact value of c_2.
+    Challenge.lean defines M2 over Integrable real-valued functions on R^2 using
+    Lebesgue volume and non-strict level sets {M2 f >= alpha}, and defines
+    C_47 := sInf {c : R | IsWeakType11Const c}. Literature formulations often
+    use strict level sets {M2 f > alpha}; both define the same constant by a
+    standard limit argument (not separately formalized here). Nonemptiness of
+    the admissible set is proved via IsWeakType11Const 16, while
+    IsWeakType11Const C_47 is not separately exported.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+  notes: "No independent referee report is included."
