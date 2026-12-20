@@ -115,45 +115,45 @@ private lemma sum_sq_symm_eq (N : ℕ) (g : ℕ → ℕ → ℤ) (hgsym : ∀ m 
     rw [ite_eq_right hij])
 
 lemma sum_coeffScaled_eq :
-    (∑ m ∈ Finset.Icc (-132 : ℤ) 132, ∑ n ∈ Finset.Icc (-132 : ℤ) 132, coeffScaled m n) =
+    (∑ m ∈ Finset.Icc (-160 : ℤ) 160, ∑ n ∈ Finset.Icc (-160 : ℤ) 160, coeffScaled m n) =
       sumCanonWeighted := by
-  have hrow : ∀ m : ℤ, (∑ n ∈ Finset.Icc (-132 : ℤ) 132, coeffScaled m n) =
-      ∑ n ∈ Finset.range 133, (if n = 0 then (1 : ℤ) else 2) * coeffScaled m n := fun m =>
-    sum_Icc_neg_even 132 (fun n => coeffScaled m n) (fun n => coeffScaled_neg_right m n)
+  have hrow : ∀ m : ℤ, (∑ n ∈ Finset.Icc (-160 : ℤ) 160, coeffScaled m n) =
+      ∑ n ∈ Finset.range 161, (if n = 0 then (1 : ℤ) else 2) * coeffScaled m n := fun m =>
+    sum_Icc_neg_even 160 (fun n => coeffScaled m n) (fun n => coeffScaled_neg_right m n)
   simp_rw [hrow]
-  have hout := sum_Icc_neg_even 132
-    (fun m => ∑ n ∈ Finset.range 133, (if n = 0 then (1 : ℤ) else 2) * coeffScaled m n)
+  have hout := sum_Icc_neg_even 160
+    (fun m => ∑ n ∈ Finset.range 161, (if n = 0 then (1 : ℤ) else 2) * coeffScaled m n)
     (fun m => Finset.sum_congr rfl fun n _ => by rw [coeffScaled_neg_left])
-  change (∑ m ∈ Finset.Icc (-((132 : ℕ) : ℤ)) (132 : ℕ),
-      ∑ n ∈ Finset.range 133, (if n = 0 then (1 : ℤ) else 2) * coeffScaled m n) = sumCanonWeighted
+  change (∑ m ∈ Finset.Icc (-((160 : ℕ) : ℤ)) (160 : ℕ),
+      ∑ n ∈ Finset.range 161, (if n = 0 then (1 : ℤ) else 2) * coeffScaled m n) = sumCanonWeighted
   rw [hout]
   simp_rw [Finset.mul_sum, ← mul_assoc]
   let g : ℕ → ℕ → ℤ := fun m n =>
     (if m = 0 then (1 : ℤ) else 2) * (if n = 0 then 1 else 2) * coeffScaled m n
   have hgsym : ∀ m n : ℕ, g n m = g m n := fun m n => by
     dsimp [g]; rw [coeffScaled_symm]; ring
-  change (∑ m ∈ Finset.range 133, ∑ n ∈ Finset.range 133, g m n) = sumCanonWeighted
-  rw [sum_sq_symm_eq 133 g hgsym]
-  have hd4 : (∑ j ∈ Finset.range 133, ∑ i ∈ Finset.Ico j 133,
+  change (∑ m ∈ Finset.range 161, ∑ n ∈ Finset.range 161, g m n) = sumCanonWeighted
+  rw [sum_sq_symm_eq 161 g hgsym]
+  have hd4 : (∑ j ∈ Finset.range 161, ∑ i ∈ Finset.Ico j 161,
         (if i = j then (1 : ℤ) else 2) * g i j) =
-      ∑ j ∈ Finset.range 67, ∑ i ∈ Finset.Ico j (133 - j), d4Mult i j * coeffScaled i j := by
-    have hdrop_j : ∀ j ∈ Finset.range 133, j ∉ Finset.range 67 →
-        (∑ i ∈ Finset.Ico j 133, (if i = j then (1 : ℤ) else 2) * g i j) = 0 := fun j _ hj => by
+      ∑ j ∈ Finset.range 81, ∑ i ∈ Finset.Ico j (161 - j), d4Mult i j * coeffScaled i j := by
+    have hdrop_j : ∀ j ∈ Finset.range 161, j ∉ Finset.range 81 →
+        (∑ i ∈ Finset.Ico j 161, (if i = j then (1 : ℤ) else 2) * g i j) = 0 := fun j _ hj => by
       refine Finset.sum_eq_zero fun i hi => ?_
-      have hj67 : 67 ≤ j := by simp only [Finset.mem_range] at hj; omega
+      have hj81 : 81 ≤ j := by simp only [Finset.mem_range] at hj; omega
       have hji : j ≤ i := (Finset.mem_Ico.mp hi).1
       have hgt : (nSup : ℤ) < |(i : ℤ)| + |(j : ℤ)| := by
         rw [abs_of_nonneg (Nat.cast_nonneg i), abs_of_nonneg (Nat.cast_nonneg j)]
         dsimp [nSup]; omega
       dsimp [g]
       rw [coeffScaled_eq_zero_of_sum_gt hgt, mul_zero, mul_zero]
-    rw [← Finset.sum_subset (Finset.range_mono (by omega : 67 ≤ 133)) hdrop_j]
+    rw [← Finset.sum_subset (Finset.range_mono (by omega : 81 ≤ 161)) hdrop_j]
     refine Finset.sum_congr rfl fun j hj => ?_
-    have hj67 : j < 67 := Finset.mem_range.mp hj
-    have hdrop_i : ∀ i ∈ Finset.Ico j 133, i ∉ Finset.Ico j (133 - j) →
+    have hj81 : j < 81 := Finset.mem_range.mp hj
+    have hdrop_i : ∀ i ∈ Finset.Ico j 161, i ∉ Finset.Ico j (161 - j) →
         (if i = j then (1 : ℤ) else 2) * g i j = 0 := fun i hi hi' => by
       have h1 : j ≤ i := (Finset.mem_Ico.mp hi).1
-      have h2 : 133 - j ≤ i := by simp only [Finset.mem_Ico] at hi'; omega
+      have h2 : 161 - j ≤ i := by simp only [Finset.mem_Ico] at hi'; omega
       have hgt : (nSup : ℤ) < |(i : ℤ)| + |(j : ℤ)| := by
         rw [abs_of_nonneg (Nat.cast_nonneg i), abs_of_nonneg (Nat.cast_nonneg j)]
         dsimp [nSup]; omega
@@ -166,10 +166,10 @@ lemma sum_coeffScaled_eq :
     rw [← mul_assoc, ← mul_assoc, d4Mult_formula i j hji]
   rw [hd4]
   unfold sumCanonWeighted
-  rw [sumRange_eq_sum _ 8 0 67 (by norm_num), zero_add, Nat.Ico_zero_eq_range]
+  rw [sumRange_eq_sum _ 8 0 81 (by norm_num), zero_add, Nat.Ico_zero_eq_range]
   refine Finset.sum_congr rfl fun j hj => ?_
-  have hj67 : j < 67 := Finset.mem_range.mp hj
-  rw [sumRange_eq_sum _ 9 j (133 - 2 * j) (by omega), show j + (133 - 2 * j) = 133 - j by omega]
+  have hj81 : j < 81 := Finset.mem_range.mp hj
+  rw [sumRange_eq_sum _ 9 j (161 - 2 * j) (by omega), show j + (161 - 2 * j) = 161 - j by omega]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hji : j ≤ i := (Finset.mem_Ico.mp hi).1
   have hij : i + j ≤ nSup := by have := (Finset.mem_Ico.mp hi).2; dsimp [nSup]; omega
@@ -266,7 +266,7 @@ lemma integrable_bspline1D_shift (m : ℤ) :
 
 lemma integral_kSpline :
     ∫ p : ℝ × ℝ, kSpline p.1 p.2 = ((sumCanonWeighted : ℝ) / coeffDen) * hVal ^ 2 := by
-  let S : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+  let S : Finset ℤ := Finset.Icc (-160 : ℤ) 160
   have hterm_int : ∀ m ∈ S, ∀ n ∈ S,
       Integrable (fun p : ℝ × ℝ =>
         ((coeffScaled m n : ℝ) / coeffDen) * bspline1D (p.1 / hVal - m) * bspline1D (p.2 / hVal - n))

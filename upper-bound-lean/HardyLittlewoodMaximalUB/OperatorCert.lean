@@ -23,61 +23,61 @@ public import HardyLittlewoodMaximalUB.OperatorShard15
 
 namespace C47aHardyLittlewoodUB
 
-private lemma checkOpFlatPlan_all_valid {idx : Nat} (hidx : idx < 4692) :
+private lemma checkOpFlatPlan_all_valid {idx : Nat} (hidx : idx < 6806) :
     checkOpFlatPlan idx = true := by
-  by_cases h0 : idx < 37
+  by_cases h0 : idx < 39
   · exact opShard0_valid idx (by omega) (by omega)
   ·
-    by_cases h1 : idx < 61
+    by_cases h1 : idx < 76
     · exact opShard1_valid idx (by omega) (by omega)
     ·
-      by_cases h2 : idx < 214
+      by_cases h2 : idx < 208
       · exact opShard2_valid idx (by omega) (by omega)
       ·
-        by_cases h3 : idx < 462
+        by_cases h3 : idx < 384
         · exact opShard3_valid idx (by omega) (by omega)
         ·
-          by_cases h4 : idx < 754
+          by_cases h4 : idx < 655
           · exact opShard4_valid idx (by omega) (by omega)
           ·
-            by_cases h5 : idx < 1050
+            by_cases h5 : idx < 872
             · exact opShard5_valid idx (by omega) (by omega)
             ·
-              by_cases h6 : idx < 1167
+              by_cases h6 : idx < 1262
               · exact opShard6_valid idx (by omega) (by omega)
               ·
-                by_cases h7 : idx < 1577
+                by_cases h7 : idx < 1683
                 · exact opShard7_valid idx (by omega) (by omega)
                 ·
-                  by_cases h8 : idx < 2043
+                  by_cases h8 : idx < 2124
                   · exact opShard8_valid idx (by omega) (by omega)
                   ·
-                    by_cases h9 : idx < 2404
+                    by_cases h9 : idx < 2582
                     · exact opShard9_valid idx (by omega) (by omega)
                     ·
-                      by_cases h10 : idx < 2894
+                      by_cases h10 : idx < 3092
                       · exact opShard10_valid idx (by omega) (by omega)
                       ·
-                        by_cases h11 : idx < 3312
+                        by_cases h11 : idx < 3772
                         · exact opShard11_valid idx (by omega) (by omega)
                         ·
-                          by_cases h12 : idx < 3706
+                          by_cases h12 : idx < 4375
                           · exact opShard12_valid idx (by omega) (by omega)
                           ·
-                            by_cases h13 : idx < 3940
+                            by_cases h13 : idx < 4833
                             · exact opShard13_valid idx (by omega) (by omega)
                             ·
-                              by_cases h14 : idx < 4148
+                              by_cases h14 : idx < 5331
                               · exact opShard14_valid idx (by omega) (by omega)
                               ·
                                 exact opShard15_valid idx (by omega) (by omega)
 
-private lemma checkOpCellPlan_all_valid {i j : Nat} (hji : j ≤ i) (hsum : i + j < 136) :
+private lemma checkOpCellPlan_all_valid {i j : Nat} (hji : j ≤ i) (hsum : i + j < 164) :
     checkOpCellPlan i j = true := by
-  have hlt : cellFlat i j < 4692 := by
+  have hlt : cellFlat i j < 6806 := by
     unfold cellFlat
-    have hj68 : j < 68 := by omega
-    zify [show j ≤ 137 by omega, hji]
+    have hj82 : j < 82 := by omega
+    zify [show j ≤ 165 by omega, hji]
     nlinarith
   have hf := checkOpFlatPlan_all_valid hlt
   unfold checkOpFlatPlan at hf
@@ -87,9 +87,9 @@ private lemma checkOpCellPlan_all_valid {i j : Nat} (hji : j ≤ i) (hsum : i + 
 private lemma aOp_kCand_nonneg_octant {x y : ℝ} (hy0 : 0 < y) (hyx : y ≤ x) (hneR : x + y ≠ rVal) :
     0 ≤ aOp (fun a => kCand a.1 a.2) x y := by
   have hx0 : 0 < x := lt_of_lt_of_le hy0 hyx
-  by_cases hout : 136 * hVal ≤ x + y
+  by_cases hout : 164 * hVal ≤ x + y
   · have hsp0 : kSpline x y = 0 := by
-      have h1 : 136 * hVal ≤ |x| + |y| := by rw [abs_of_pos hx0, abs_of_pos hy0]; exact hout
+      have h1 : 164 * hVal ≤ |x| + |y| := by rw [abs_of_pos hx0, abs_of_pos hy0]; exact hout
       dsimp only [kSpline]
       refine Finset.sum_eq_zero fun m _ => Finset.sum_eq_zero fun n _ => ?_
       by_cases hm : 2 ≤ |x / hVal - m|
@@ -105,15 +105,15 @@ private lemma aOp_kCand_nonneg_octant {x y : ℝ} (hy0 : 0 < y) (hyx : y ≤ x) 
             have := abs_sub_abs_le_abs_sub (y / hVal) (n : ℝ)
             rw [abs_div, abs_of_pos hVal_pos] at this
             linarith [le_abs_self (|y| / hVal - |(n : ℝ)|)]
-          have hdiv : 136 ≤ |x| / hVal + |y| / hVal := by
+          have hdiv : 164 ≤ |x| / hVal + |y| / hVal := by
             rw [← add_div, le_div_iff₀ hVal_pos]; exact h1
           have hmn : (nSup : ℤ) < |m| + |n| := by
-            dsimp [nSup]; exact_mod_cast (by linarith : (132 : ℝ) < |(m : ℝ)| + |(n : ℝ)|)
+            dsimp [nSup]; exact_mod_cast (by linarith : (160 : ℝ) < |(m : ℝ)| + |(n : ℝ)|)
           rw [coeffScaled_eq_zero_of_sum_gt hmn, Int.cast_zero, zero_div, zero_mul, zero_mul]
     have hrad0 : kRad x y = 0 := by
       have hr : rVal < |x| + |y| := by
         rw [abs_of_pos hx0, abs_of_pos hy0]
-        have : rVal < 136 * hVal := by norm_num [rVal, hVal, hInv]
+        have : rVal < 164 * hVal := by norm_num [rVal, hVal, hInv]
         linarith
       dsimp only [kRad]; simp [not_le_of_gt hr]
     exact aOp_kCand_nonneg_of_kCand_zero hx0 hy0 (by simp [kCand, hsp0, hrad0])
@@ -125,10 +125,10 @@ private lemma aOp_kCand_nonneg_octant {x y : ℝ} (hy0 : 0 < y) (hyx : y ≤ x) 
     have hj1 : (j : ℝ) ≤ y / hVal := Nat.floor_le (div_nonneg hy0.le hVal_pos.le)
     have hj2 : y / hVal ≤ (j : ℝ) + 1 := (Nat.lt_floor_add_one (y / hVal)).le
     have hji : j ≤ i := Nat.floor_mono (div_le_div_of_nonneg_right hyx hVal_pos.le)
-    have hsum : i + j < 136 := by
-      have h1 : x / hVal + y / hVal < 136 := by
+    have hsum : i + j < 164 := by
+      have h1 : x / hVal + y / hVal < 164 := by
         rw [← add_div, div_lt_iff₀ hVal_pos]; exact hout
-      have h2 : ((i + j : Nat) : ℝ) < 136 := by push_cast; linarith
+      have h2 : ((i + j : Nat) : ℝ) < 164 := by push_cast; linarith
       exact_mod_cast h2
     exact checkOpCellPlan_sound hsum (checkOpCellPlan_all_valid hji hsum) hy0 hyx hneR hi1 hi2 hj1 hj2
 

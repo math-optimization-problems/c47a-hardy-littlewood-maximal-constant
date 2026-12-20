@@ -102,9 +102,9 @@ private lemma operator_term_lower_bound
 theorem weakType11_of_kCand_certs
     (hC1 : ∀ x y : ℝ, 0 < x → 0 < y → x + y ≠ rVal → 0 ≤ aOp (fun a => kCand a.1 a.2) x y)
     (hC2 : ∀ x y : ℝ, (x ≠ 0 ∨ y ≠ 0) → 0 ≤ kCand x y)
-    (hC3 : ∫ p : ℝ × ℝ, kCand p.1 p.2 < 2 * ((3589013 : ℝ) / 1000000))
+    (hC3 : ∫ p : ℝ × ℝ, kCand p.1 p.2 < 2 * ((3588453 : ℝ) / 1000000))
     (hC4 : ∀ x y : ℝ, (x, y) ∈ diamondBall (0 : ℝ × ℝ) 1 → (x ≠ 0 ∨ y ≠ 0) → 1 ≤ kCand x y) :
-    IsWeakType11Const ((3589013 : ℝ) / 1000000) := by
+    IsWeakType11Const ((3588453 : ℝ) / 1000000) := by
   have hB_pos : 0 < c47TargetConst := by norm_num [c47TargetConst]
   refine isWeakType11Const_of_contDiff_nonneg_rot hB_pos.le fun g hg_cd hg_supp hg0 α hα => ?_
   let rhs : ℝ × ℝ → ℝ := fun y => (c47TargetConst / α) * g y
@@ -319,7 +319,7 @@ theorem weakType11_of_kCand_certs
         rw [show ∫ y : ℝ × ℝ, rhs y = (c47TargetConst / α) * ∫ y : ℝ × ℝ, g y from integral_const_mul _ _,
           ENNReal.ofReal_mul (div_nonneg hB_pos.le hα.le),
           ofReal_integral_eq_lintegral_ofReal hg_int (Eventually.of_forall hg0)]
-    _ = ENNReal.ofReal ((3589013 : ℝ) / 1000000) * ∫⁻ y : ℝ × ℝ, ENNReal.ofReal (g y) := by
+    _ = ENNReal.ofReal ((3588453 : ℝ) / 1000000) * ∫⁻ y : ℝ × ℝ, ENNReal.ofReal (g y) := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul hα.le, mul_div_cancel₀ _ hα.ne']; rfl
 
 end C47aHardyLittlewoodUB

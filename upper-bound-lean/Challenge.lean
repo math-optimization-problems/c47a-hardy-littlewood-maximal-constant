@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.Order.CompletePartialOrder
 
 /-!
-# Palomar Challenge: 2D Centered Hardy–Littlewood Maximal Constant `C_47 ≤ 3589013/1000000`
+# Palomar Challenge: 2D Centered Hardy–Littlewood Maximal Constant `C_47 ≤ 3588453/1000000`
 
 Exact canonical definition matching `teorth/optimizationproblems` `constants/47a.md`:
 - For `x : ℝ × ℝ` and `r > 0`, `closedSquare x r` is the closed `ℓ_∞` ball `[x.1 - r, x.1 + r] ×
@@ -17,8 +17,8 @@ Exact canonical definition matching `teorth/optimizationproblems` `constants/47a
 - `C_47 := sInf {c : ℝ | IsWeakType11Const c}` is the optimal weak-type `(1, 1)` constant `c₂`.
 
 Target statement (`TargetStatement`):
-1. `IsWeakType11Const (3589013 / 1000000)`.
-2. `C_47 ≤ 3589013 / 1000000` (`= 3.589013`).
+1. `IsWeakType11Const (3588453 / 1000000)`.
+2. `C_47 ≤ 3588453 / 1000000` (`= 3.588453`).
 -/
 
 @[expose] public section
@@ -47,13 +47,13 @@ def IsWeakType11Const (c : ℝ) : Prop :=
 /-- The optimal 2D centered Hardy–Littlewood maximal constant `C_47 := c₂`. -/
 noncomputable def C_47 : ℝ := sInf {c : ℝ | IsWeakType11Const c}
 
-/-- Target statement: `3589013 / 1000000` is an admissible weak-type `(1, 1)` constant, and
-`C_47 ≤ 3589013 / 1000000`. -/
+/-- Target statement: `3588453 / 1000000` is an admissible weak-type `(1, 1)` constant, and
+`C_47 ≤ 3588453 / 1000000`. -/
 abbrev TargetStatement : Prop :=
-  IsWeakType11Const ((3589013 : ℝ) / 1000000) ∧
-  C_47 ≤ (3589013 : ℝ) / 1000000
+  IsWeakType11Const ((3588453 : ℝ) / 1000000) ∧
+  C_47 ≤ (3588453 : ℝ) / 1000000
 
 end C47aHardyLittlewoodUB
 
-/-- Principal Palomar challenge theorem for `C_47 ≤ 3589013 / 1000000 = 3.589013`. -/
+/-- Principal Palomar challenge theorem for `C_47 ≤ 3588453 / 1000000 = 3.588453`. -/
 theorem solution : C47aHardyLittlewoodUB.TargetStatement := by sorry

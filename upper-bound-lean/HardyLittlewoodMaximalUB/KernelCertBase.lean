@@ -79,12 +79,12 @@ lemma kSpline_local_eq {i j : ℤ} {x y : ℝ}
       ∑ m : Fin 4, ∑ n : Fin 4,
         ((coeffScaled (i + (m : ℕ) - 1) (j + (n : ℕ) - 1) : ℝ) / coeffDen) *
           cubicBSplinePiece m (x / hVal - i) * cubicBSplinePiece n (y / hVal - j) := by
-  let S : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+  let S : Finset ℤ := Finset.Icc (-160 : ℤ) 160
   let Sx : Finset ℤ := Finset.Icc (i - 1) (i + 2)
   let Sy : Finset ℤ := Finset.Icc (j - 1) (j + 2)
   have hrestrict : ∀ (F : ℤ → ℤ → ℝ),
-      (∀ m n, (132 : ℤ) < |m| → F m n = 0) →
-      (∀ m n, (132 : ℤ) < |n| → F m n = 0) →
+      (∀ m n, (160 : ℤ) < |m| → F m n = 0) →
+      (∀ m n, (160 : ℤ) < |n| → F m n = 0) →
       (∀ m n, m ∉ Sx → F m n = 0) →
       (∀ m n, n ∉ Sy → F m n = 0) →
       (∑ m ∈ S, ∑ n ∈ S, F m n) = ∑ m ∈ Sx, ∑ n ∈ Sy, F m n := by

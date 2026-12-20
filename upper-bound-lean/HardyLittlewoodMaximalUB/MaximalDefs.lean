@@ -28,7 +28,7 @@ def IsWeakType11Const (c : ℝ) : Prop :=
 noncomputable def C_47 : ℝ := sInf {c : ℝ | IsWeakType11Const c}
 
 abbrev TargetStatement : Prop :=
-  IsWeakType11Const ((3589013 : ℝ) / 1000000) ∧
-  C_47 ≤ (3589013 : ℝ) / 1000000
+  IsWeakType11Const ((3588453 : ℝ) / 1000000) ∧
+  C_47 ≤ (3588453 : ℝ) / 1000000
 
 end C47aHardyLittlewoodUB

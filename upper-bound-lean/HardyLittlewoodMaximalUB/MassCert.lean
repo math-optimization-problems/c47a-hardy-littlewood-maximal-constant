@@ -196,9 +196,9 @@ private lemma integral_kRad :
   field_simp [h2a]
 
 theorem kCand_cert_C3 :
-    ∫ p : ℝ × ℝ, kCand p.1 p.2 < 2 * ((3589013 : ℝ) / 1000000) := by
+    ∫ p : ℝ × ℝ, kCand p.1 p.2 < 2 * ((3588453 : ℝ) / 1000000) := by
   have hk_sp_int : Integrable (fun p : ℝ × ℝ => kSpline p.1 p.2) volume := by
-    let S : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+    let S : Finset ℤ := Finset.Icc (-160 : ℤ) 160
     refine integrable_finsetSum S fun m _ => integrable_finsetSum S fun n _ => ?_
     have hp : Integrable (fun p : ℝ × ℝ => bspline1D (p.1 / hVal - m) * bspline1D (p.2 / hVal - n))
         volume := by
@@ -235,7 +235,7 @@ theorem kCand_cert_C3 :
     exact_mod_cast c3_mass_bound_rat
   have hscale : (0 : ℝ) < (coeffDen : ℝ) * 33 * (rootScale : ℝ) ^ 33 * 8192 * (boundDen : ℝ) := by
     dsimp [coeffDen, rootScale, boundDen]; positivity
-  rw [show (3589013 : ℝ) / 1000000 = (boundNum : ℝ) / boundDen by norm_num [boundNum, boundDen]]
+  rw [show (3588453 : ℝ) / 1000000 = (boundNum : ℝ) / boundDen by norm_num [boundNum, boundDen]]
   have ha : 2 * alphaVal / (2 - alphaVal) = 2 * (47 / 33 : ℝ) := by norm_num [alphaVal]
   have hh : hVal ^ 2 = (2 : ℝ) / 8192 := by norm_num [hVal, hInv]
   rw [ha, hh]

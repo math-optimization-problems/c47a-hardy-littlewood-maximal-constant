@@ -106,7 +106,7 @@ lemma hxTrunc_kSpline_abs_le :
     ∃ C_sp : ℝ, 0 ≤ C_sp ∧ ∀ η : ℝ, 0 < η → ∀ x y : ℝ,
       |hxTrunc η (fun a => kSpline a.1 a.2) x y| ≤ C_sp := by
   obtain ⟨M₀, M₂, hM0, hM2, hb0, hbsd⟩ := second_diff_bspline1D_le
-  let S : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+  let S : Finset ℤ := Finset.Icc (-160 : ℤ) 160
   let W : ℝ := ∑ m ∈ S, ∑ n ∈ S, |(coeffScaled m n : ℝ) / coeffDen|
   have hW : 0 ≤ W := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
   have hi1 : IntegrableOn (fun s : ℝ => s ^ (1 - alphaVal)) (Set.Ioc 0 1) := by

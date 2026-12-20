@@ -26,11 +26,11 @@ lemma knotHU2_shift (q : Nat) (i k : ℤ) :
   rw [h0, h1, h2]
 
 def hShiftedFn2 (q : Nat) (c : Fin 4) (v : Nat) : Nat :=
-  let hC := (knotHU2 q ((v : ℤ) - 134) 0).1
+  let hC := (knotHU2 q ((v : ℤ) - 162) 0).1
   (cubicGet hC c + farOff c).toNat
 
 def uShiftedFn2 (q : Nat) (c : Fin 4) (v : Nat) : Nat :=
-  let uC := (knotHU2 q ((v : ℤ) - 134) 0).2
+  let uC := (knotHU2 q ((v : ℤ) - 162) 0).2
   (cubicGet uC c + farOff c).toNat
 
 private lemma sum_digits_slice2 {B K off L : Nat} (hB : 0 < B) (c : Nat → Nat)
@@ -102,170 +102,170 @@ private lemma sum_digits_slice2 {B K off L : Nat} (hB : 0 < B) (c : Nat → Nat)
     Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hmid_lt]
 
 theorem kronecker_diff_extract2 {an q L : Nat} {c : Fin 4} {pwP pwN pH pU D : Nat}
-    (hL : L ≤ 136)
-    (hpwP : pwP = packRange farBits (wPosFn an) 10 0 269)
-    (hpwN : pwN = packRange farBits (wNegFn an) 10 0 269)
-    (hpH : pH = packRange farBits (hShiftedFn2 q c) 10 0 404)
-    (hpU : pU = packRange farBits (uShiftedFn2 q c) 10 0 404)
-    (hsumP : sumNatRange (wPosFn an) 269 0 < 1 <<< 38)
-    (hsumN : sumNatRange (wNegFn an) 269 0 < 1 <<< 38)
-    (hbH : ∀ v < 404, hShiftedFn2 q c v < 1 <<< 57)
-    (hbU : ∀ v < 404, uShiftedFn2 q c v < 1 <<< 57)
+    (hL : L ≤ 164)
+    (hpwP : pwP = packRange farBits (wPosFn an) 10 0 325)
+    (hpwN : pwN = packRange farBits (wNegFn an) 10 0 325)
+    (hpH : pH = packRange farBits (hShiftedFn2 q c) 10 0 488)
+    (hpU : pU = packRange farBits (uShiftedFn2 q c) 10 0 488)
+    (hsumP : sumNatRange (wPosFn an) 325 0 < 1 <<< 38)
+    (hsumN : sumNatRange (wNegFn an) 325 0 < 1 <<< 38)
+    (hbH : ∀ v < 488, hShiftedFn2 q c v < 1 <<< 61)
+    (hbU : ∀ v < 488, uShiftedFn2 q c v < 1 <<< 61)
     (heq : D + slicePack (pwN * pU) L = slicePack (pwP * pH) L + biasPack L) :
     ∀ i < L,
       (((D >>> (farBits * i)) % farBase : Nat) : ℤ) - (farBias : ℤ) =
-        ((∑ u ∈ Finset.range 269, wPosFn an u * hShiftedFn2 q c (268 + i - u) : Nat) : ℤ) -
-        ((∑ u ∈ Finset.range 269, wNegFn an u * uShiftedFn2 q c (268 + i - u) : Nat) : ℤ) := by
+        ((∑ u ∈ Finset.range 325, wPosFn an u * hShiftedFn2 q c (324 + i - u) : Nat) : ℤ) -
+        ((∑ u ∈ Finset.range 325, wNegFn an u * uShiftedFn2 q c (324 + i - u) : Nat) : ℤ) := by
   have hB_eq : farBase = 2 ^ farBits := by norm_num [farBase, farBits]
   have hB_pos : 0 < 2 ^ farBits := pow_pos (by norm_num) farBits
-  have hsp : ∑ u ∈ Finset.range 269, wPosFn an u < 2 ^ 38 := by
-    have h := sumNatRange_eq_sum (wPosFn an) 269 0
+  have hsp : ∑ u ∈ Finset.range 325, wPosFn an u < 2 ^ 38 := by
+    have h := sumNatRange_eq_sum (wPosFn an) 325 0
     simp only [Nat.zero_add] at h; rw [← h]
     simpa [Nat.shiftLeft_eq] using hsumP
-  have hsn : ∑ u ∈ Finset.range 269, wNegFn an u < 2 ^ 38 := by
-    have h := sumNatRange_eq_sum (wNegFn an) 269 0
+  have hsn : ∑ u ∈ Finset.range 325, wNegFn an u < 2 ^ 38 := by
+    have h := sumNatRange_eq_sum (wNegFn an) 325 0
     simp only [Nat.zero_add] at h; rw [← h]
     simpa [Nat.shiftLeft_eq] using hsumN
   let cp : Nat → Nat := fun s =>
-    ∑ u ∈ Finset.range 269, if u ≤ s ∧ s - u < 404 then wPosFn an u * hShiftedFn2 q c (s - u) else 0
+    ∑ u ∈ Finset.range 325, if u ≤ s ∧ s - u < 488 then wPosFn an u * hShiftedFn2 q c (s - u) else 0
   let cq : Nat → Nat := fun s =>
-    ∑ u ∈ Finset.range 269, if u ≤ s ∧ s - u < 404 then wNegFn an u * uShiftedFn2 q c (s - u) else 0
-  have hcp_lt : ∀ s < 269 + 404, cp s < farBias := by
+    ∑ u ∈ Finset.range 325, if u ≤ s ∧ s - u < 488 then wNegFn an u * uShiftedFn2 q c (s - u) else 0
+  have hcp_lt : ∀ s < 325 + 488, cp s < farBias := by
     intro s _
-    have hle1 : cp s ≤ ∑ u ∈ Finset.range 269, wPosFn an u * (2 ^ 57) := by
+    have hle1 : cp s ≤ ∑ u ∈ Finset.range 325, wPosFn an u * (2 ^ 61) := by
       refine Finset.sum_le_sum fun u _ => ?_
       split_ifs with hc
       · exact Nat.mul_le_mul_left _ (le_of_lt (by simpa [Nat.shiftLeft_eq] using hbH (s - u) hc.2))
       · exact Nat.zero_le _
     rw [← Finset.sum_mul] at hle1
-    have hle2 : (∑ u ∈ Finset.range 269, wPosFn an u) * 2 ^ 57 < 2 ^ 38 * 2 ^ 57 :=
+    have hle2 : (∑ u ∈ Finset.range 325, wPosFn an u) * 2 ^ 61 < 2 ^ 38 * 2 ^ 61 :=
       Nat.mul_lt_mul_of_pos_right hsp (by positivity)
-    have hbias : farBias = 2 ^ 38 * 2 ^ 57 := by norm_num [farBias]
+    have hbias : farBias = 2 ^ 38 * 2 ^ 61 := by norm_num [farBias]
     omega
-  have hcq_lt : ∀ s < 269 + 404, cq s < farBias := by
+  have hcq_lt : ∀ s < 325 + 488, cq s < farBias := by
     intro s _
-    have hle1 : cq s ≤ ∑ u ∈ Finset.range 269, wNegFn an u * (2 ^ 57) := by
+    have hle1 : cq s ≤ ∑ u ∈ Finset.range 325, wNegFn an u * (2 ^ 61) := by
       refine Finset.sum_le_sum fun u _ => ?_
       split_ifs with hc
       · exact Nat.mul_le_mul_left _ (le_of_lt (by simpa [Nat.shiftLeft_eq] using hbU (s - u) hc.2))
       · exact Nat.zero_le _
     rw [← Finset.sum_mul] at hle1
-    have hle2 : (∑ u ∈ Finset.range 269, wNegFn an u) * 2 ^ 57 < 2 ^ 38 * 2 ^ 57 :=
+    have hle2 : (∑ u ∈ Finset.range 325, wNegFn an u) * 2 ^ 61 < 2 ^ 38 * 2 ^ 61 :=
       Nat.mul_lt_mul_of_pos_right hsn (by positivity)
-    have hbias : farBias = 2 ^ 38 * 2 ^ 57 := by norm_num [farBias]
+    have hbias : farBias = 2 ^ 38 * 2 ^ 61 := by norm_num [farBias]
     omega
   have hbias_lt : farBias < 2 ^ farBits := by norm_num [farBias, farBits]
-  have hP_slice : slicePack (pwP * pH) L = ∑ i ∈ Finset.range L, cp (268 + i) * (2 ^ farBits) ^ i := by
+  have hP_slice : slicePack (pwP * pH) L = ∑ i ∈ Finset.range L, cp (324 + i) * (2 ^ farBits) ^ i := by
     dsimp only [slicePack]
-    rw [hpwP, hpH, packRange_eq_sum farBits (wPosFn an) 9 0 269 (by norm_num),
-      packRange_eq_sum farBits (hShiftedFn2 q c) 9 0 404 (by norm_num)]
+    rw [hpwP, hpH, packRange_eq_sum farBits (wPosFn an) 9 0 325 (by norm_num),
+      packRange_eq_sum farBits (hShiftedFn2 q c) 9 0 488 (by norm_num)]
     simp only [Nat.zero_add]
-    rw [nat_poly_mul_eq 269 404 (2 ^ farBits) (wPosFn an) (hShiftedFn2 q c),
+    rw [nat_poly_mul_eq 325 488 (2 ^ farBits) (wPosFn an) (hShiftedFn2 q c),
       Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq, one_mul, pow_mul, pow_mul]
     exact sum_digits_slice2 hB_pos cp (fun r hr => lt_trans (hcp_lt r hr) hbias_lt) (by omega)
-  have hQ_slice : slicePack (pwN * pU) L = ∑ i ∈ Finset.range L, cq (268 + i) * (2 ^ farBits) ^ i := by
+  have hQ_slice : slicePack (pwN * pU) L = ∑ i ∈ Finset.range L, cq (324 + i) * (2 ^ farBits) ^ i := by
     dsimp only [slicePack]
-    rw [hpwN, hpU, packRange_eq_sum farBits (wNegFn an) 9 0 269 (by norm_num),
-      packRange_eq_sum farBits (uShiftedFn2 q c) 9 0 404 (by norm_num)]
+    rw [hpwN, hpU, packRange_eq_sum farBits (wNegFn an) 9 0 325 (by norm_num),
+      packRange_eq_sum farBits (uShiftedFn2 q c) 9 0 488 (by norm_num)]
     simp only [Nat.zero_add]
-    rw [nat_poly_mul_eq 269 404 (2 ^ farBits) (wNegFn an) (uShiftedFn2 q c),
+    rw [nat_poly_mul_eq 325 488 (2 ^ farBits) (wNegFn an) (uShiftedFn2 q c),
       Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq, one_mul, pow_mul, pow_mul]
     exact sum_digits_slice2 hB_pos cq (fun r hr => lt_trans (hcq_lt r hr) hbias_lt) (by omega)
   have hBias_eq : biasPack L = ∑ i ∈ Finset.range L, farBias * (2 ^ farBits) ^ i := by
     dsimp only [biasPack]
     exact packRange_eq_sum farBits (fun _ => farBias) 8 0 L (by omega)
-  let cd : Nat → Nat := fun i => cp (268 + i) + farBias - cq (268 + i)
+  let cd : Nat → Nat := fun i => cp (324 + i) + farBias - cq (324 + i)
   have hD_eq : D = ∑ i ∈ Finset.range L, cd i * (2 ^ farBits) ^ i := by
     apply Nat.add_right_cancel (m := slicePack (pwN * pU) L)
     rw [heq, hP_slice, hQ_slice, hBias_eq, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i hi => ?_
     have hiL : i < L := Finset.mem_range.mp hi
-    have hq_le : cq (268 + i) ≤ cp (268 + i) + farBias :=
-      le_trans (le_of_lt (hcq_lt (268 + i) (by omega))) (Nat.le_add_left _ _)
+    have hq_le : cq (324 + i) ≤ cp (324 + i) + farBias :=
+      le_trans (le_of_lt (hcq_lt (324 + i) (by omega))) (Nat.le_add_left _ _)
     rw [← Nat.add_mul, ← Nat.add_mul]
     dsimp only [cd]; rw [Nat.sub_add_cancel hq_le]
   intro i hi
   have hcd_lt : ∀ r < L, cd r < 2 ^ farBits := fun r hr => by
-    have h1 := hcp_lt (268 + r) (by omega)
+    have h1 := hcp_lt (324 + r) (by omega)
     have h2 : 2 * farBias = 2 ^ farBits := by rw [farBias, farBits, Nat.shiftLeft_eq, one_mul, ← pow_succ']
     dsimp [cd]; omega
   have hdig : (D >>> (farBits * i)) % farBase = cd i := by
     rw [hD_eq, hB_eq, Nat.shiftRight_eq_div_pow, pow_mul]
     exact digit_extract_sum hB_pos cd hcd_lt hi
   rw [hdig]
-  have hq_le : cq (268 + i) ≤ cp (268 + i) + farBias :=
-    le_trans (le_of_lt (hcq_lt (268 + i) (by omega))) (Nat.le_add_left _ _)
-  have hcp_eq : cp (268 + i) = ∑ u ∈ Finset.range 269, wPosFn an u * hShiftedFn2 q c (268 + i - u) := by
+  have hq_le : cq (324 + i) ≤ cp (324 + i) + farBias :=
+    le_trans (le_of_lt (hcq_lt (324 + i) (by omega))) (Nat.le_add_left _ _)
+  have hcp_eq : cp (324 + i) = ∑ u ∈ Finset.range 325, wPosFn an u * hShiftedFn2 q c (324 + i - u) := by
     dsimp only [cp]
     refine Finset.sum_congr rfl fun u hu => ?_
-    have hu269 : u < 269 := Finset.mem_range.mp hu
-    have hc : u ≤ 268 + i ∧ 268 + i - u < 404 := by omega
+    have hu325 : u < 325 := Finset.mem_range.mp hu
+    have hc : u ≤ 324 + i ∧ 324 + i - u < 488 := by omega
     simp only [hc, and_self, ↓reduceIte]
-  have hcq_eq : cq (268 + i) = ∑ u ∈ Finset.range 269, wNegFn an u * uShiftedFn2 q c (268 + i - u) := by
+  have hcq_eq : cq (324 + i) = ∑ u ∈ Finset.range 325, wNegFn an u * uShiftedFn2 q c (324 + i - u) := by
     dsimp only [cq]
     refine Finset.sum_congr rfl fun u hu => ?_
-    have hu269 : u < 269 := Finset.mem_range.mp hu
-    have hc : u ≤ 268 + i ∧ 268 + i - u < 404 := by omega
+    have hu325 : u < 325 := Finset.mem_range.mp hu
+    have hc : u ≤ 324 + i ∧ 324 + i - u < 488 := by omega
     simp only [hc, and_self, ↓reduceIte]
   dsimp only [cd]
   rw [Nat.cast_sub hq_le, Nat.cast_add, hcp_eq, hcq_eq]
   ring
 
 theorem kronecker_signed_fullConv2 {an q i : Nat} {c : Fin 4}
-    (hsum_eq : sumNatRange (wPosFn an) 269 0 = sumNatRange (wNegFn an) 269 0)
-    (hH_nn : ∀ v : Nat, v < 404 → 0 ≤ cubicGet (knotHU2 q ((v : ℤ) - 134) 0).1 c + farOff c)
-    (hU_nn : ∀ v : Nat, v < 404 → 0 ≤ cubicGet (knotHU2 q ((v : ℤ) - 134) 0).2 c + farOff c)
-    (hi : i < 136) :
-    ((∑ u ∈ Finset.range 269, wPosFn an u * hShiftedFn2 q c (268 + i - u) : Nat) : ℤ) -
-    ((∑ u ∈ Finset.range 269, wNegFn an u * uShiftedFn2 q c (268 + i - u) : Nat) : ℤ) =
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+    (hsum_eq : sumNatRange (wPosFn an) 325 0 = sumNatRange (wNegFn an) 325 0)
+    (hH_nn : ∀ v : Nat, v < 488 → 0 ≤ cubicGet (knotHU2 q ((v : ℤ) - 162) 0).1 c + farOff c)
+    (hU_nn : ∀ v : Nat, v < 488 → 0 ≤ cubicGet (knotHU2 q ((v : ℤ) - 162) 0).2 c + farOff c)
+    (hi : i < 164) :
+    ((∑ u ∈ Finset.range 325, wPosFn an u * hShiftedFn2 q c (324 + i - u) : Nat) : ℤ) -
+    ((∑ u ∈ Finset.range 325, wNegFn an u * uShiftedFn2 q c (324 + i - u) : Nat) : ℤ) =
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
         let w := fourthDiffWeight (an : ℤ) k
         let hu := knotHU2 q (i : ℤ) k
         w * cubicGet (if w > 0 then hu.1 else hu.2) c := by
-  have hsumZ : (∑ u ∈ Finset.range 269, (wPosFn an u : ℤ)) =
-      ∑ u ∈ Finset.range 269, (wNegFn an u : ℤ) := by
-    have h1 := sumNatRange_eq_sum (wPosFn an) 269 0
-    have h2 := sumNatRange_eq_sum (wNegFn an) 269 0
+  have hsumZ : (∑ u ∈ Finset.range 325, (wPosFn an u : ℤ)) =
+      ∑ u ∈ Finset.range 325, (wNegFn an u : ℤ) := by
+    have h1 := sumNatRange_eq_sum (wPosFn an) 325 0
+    have h2 := sumNatRange_eq_sum (wNegFn an) 325 0
     simp only [Nat.zero_add] at h1 h2
-    have h3 : ∑ u ∈ Finset.range 269, wPosFn an u = ∑ u ∈ Finset.range 269, wNegFn an u := by
+    have h3 : ∑ u ∈ Finset.range 325, wPosFn an u = ∑ u ∈ Finset.range 325, wNegFn an u := by
       rw [← h1, ← h2, hsum_eq]
     exact_mod_cast h3
   push_cast
   rw [← Finset.sum_sub_distrib]
-  have hcancel : ∑ u ∈ Finset.range 269, ((wPosFn an u : ℤ) - (wNegFn an u : ℤ)) * farOff c = 0 := by
+  have hcancel : ∑ u ∈ Finset.range 325, ((wPosFn an u : ℤ) - (wNegFn an u : ℤ)) * farOff c = 0 := by
     rw [← Finset.sum_mul, Finset.sum_sub_distrib, hsumZ, sub_self, zero_mul]
-  have hLHS : (∑ u ∈ Finset.range 269,
-      ((wPosFn an u : ℤ) * (hShiftedFn2 q c (268 + i - u) : ℤ) -
-       (wNegFn an u : ℤ) * (uShiftedFn2 q c (268 + i - u) : ℤ))) =
-      ∑ u ∈ Finset.range 269,
-        let k : ℤ := (u : ℤ) - 134
+  have hLHS : (∑ u ∈ Finset.range 325,
+      ((wPosFn an u : ℤ) * (hShiftedFn2 q c (324 + i - u) : ℤ) -
+       (wNegFn an u : ℤ) * (uShiftedFn2 q c (324 + i - u) : ℤ))) =
+      ∑ u ∈ Finset.range 325,
+        let k : ℤ := (u : ℤ) - 162
         let w := fourthDiffWeight (an : ℤ) k
         let hu := knotHU2 q (i : ℤ) k
         w * cubicGet (if w > 0 then hu.1 else hu.2) c := by
-    have hstep : ∀ u ∈ Finset.range 269,
-        (wPosFn an u : ℤ) * (hShiftedFn2 q c (268 + i - u) : ℤ) -
-        (wNegFn an u : ℤ) * (uShiftedFn2 q c (268 + i - u) : ℤ) =
-        (let k : ℤ := (u : ℤ) - 134
+    have hstep : ∀ u ∈ Finset.range 325,
+        (wPosFn an u : ℤ) * (hShiftedFn2 q c (324 + i - u) : ℤ) -
+        (wNegFn an u : ℤ) * (uShiftedFn2 q c (324 + i - u) : ℤ) =
+        (let k : ℤ := (u : ℤ) - 162
          let w := fourthDiffWeight (an : ℤ) k
          let hu := knotHU2 q (i : ℤ) k
          w * cubicGet (if w > 0 then hu.1 else hu.2) c) +
         ((wPosFn an u : ℤ) - (wNegFn an u : ℤ)) * farOff c := by
       intro u hu
-      have hu269 : u < 269 := Finset.mem_range.mp hu
-      have hv404 : 268 + i - u < 404 := by omega
-      have hidx : (((268 + i - u : Nat) : ℤ) - 134) = (i : ℤ) - ((u : ℤ) - 134) := by
+      have hu325 : u < 325 := Finset.mem_range.mp hu
+      have hv488 : 324 + i - u < 488 := by omega
+      have hidx : (((324 + i - u : Nat) : ℤ) - 162) = (i : ℤ) - ((u : ℤ) - 162) := by
         rw [Nat.cast_sub (by omega)]; push_cast; ring
-      have hH_val : (hShiftedFn2 q c (268 + i - u) : ℤ) =
-          cubicGet (knotHU2 q (i : ℤ) ((u : ℤ) - 134)).1 c + farOff c := by
+      have hH_val : (hShiftedFn2 q c (324 + i - u) : ℤ) =
+          cubicGet (knotHU2 q (i : ℤ) ((u : ℤ) - 162)).1 c + farOff c := by
         dsimp only [hShiftedFn2]
-        rw [Int.toNat_of_nonneg (hH_nn (268 + i - u) hv404), hidx, ← knotHU2_shift]
-      have hU_val : (uShiftedFn2 q c (268 + i - u) : ℤ) =
-          cubicGet (knotHU2 q (i : ℤ) ((u : ℤ) - 134)).2 c + farOff c := by
+        rw [Int.toNat_of_nonneg (hH_nn (324 + i - u) hv488), hidx, ← knotHU2_shift]
+      have hU_val : (uShiftedFn2 q c (324 + i - u) : ℤ) =
+          cubicGet (knotHU2 q (i : ℤ) ((u : ℤ) - 162)).2 c + farOff c := by
         dsimp only [uShiftedFn2]
-        rw [Int.toNat_of_nonneg (hU_nn (268 + i - u) hv404), hidx, ← knotHU2_shift]
+        rw [Int.toNat_of_nonneg (hU_nn (324 + i - u) hv488), hidx, ← knotHU2_shift]
       rw [hH_val, hU_val]
       dsimp only [wPosFn, wNegFn]
-      set w := fourthDiffWeight (an : ℤ) ((u : ℤ) - 134)
+      set w := fourthDiffWeight (an : ℤ) ((u : ℤ) - 162)
       by_cases hwp : w > 0
       · have hwn : ¬(w < 0) := by omega
         simp only [hwp, hwn, ↓reduceIte, Nat.cast_zero, Int.toNat_of_nonneg (le_of_lt hwp)]; ring
@@ -275,16 +275,16 @@ theorem kronecker_signed_fullConv2 {an q i : Nat} {c : Fin 4}
           simp only [hw0, lt_irrefl, ↓reduceIte, Nat.cast_zero, zero_mul, sub_self, add_zero]
     rw [Finset.sum_congr rfl hstep, Finset.sum_add_distrib, hcancel, add_zero]
   rw [hLHS]
-  refine Finset.sum_nbij (fun u => (u : ℤ) - 134) ?_ ?_ ?_ ?_
+  refine Finset.sum_nbij (fun u => (u : ℤ) - 162) ?_ ?_ ?_ ?_
   · intro u hu; rw [Finset.mem_range] at hu; rw [Finset.mem_Icc]; omega
   · intro u1 _ u2 _ h; dsimp at h; omega
   · intro k hk; rw [Finset.mem_coe, Finset.mem_Icc] at hk
-    exact ⟨(k + 134).toNat, Finset.mem_coe.mpr (Finset.mem_range.mpr (by omega)), by dsimp; omega⟩
+    exact ⟨(k + 162).toNat, Finset.mem_coe.mpr (Finset.mem_range.mpr (by omega)), by dsimp; omega⟩
   · intro u _; rfl
 
 lemma fullConv2_sound_of_eq {n i : ℤ} {q : Nat} {fc : Cubic4}
     (heq : ∀ c : Fin 4, cubicGet fc c =
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
         let w := fourthDiffWeight n k
         let hu := knotHU2 q i k
         w * cubicGet (if w > 0 then hu.1 else hu.2) c)
@@ -292,9 +292,9 @@ lemma fullConv2_sound_of_eq {n i : ℤ} {q : Nat} {fc : Cubic4}
     let u : ℝ := ((2 * (4 * i + (q : ℤ)) + 1 : ℤ) : ℝ) / ((1 <<< (2 + 1) : Nat) : ℝ) +
       s / ((1 <<< (2 + 1) : Nat) : ℝ)
     evalCubicInt fc s / (4 * opScale) ≤
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
   have heval : evalCubicInt fc s =
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
         (fourthDiffWeight n k : ℝ) *
           evalCubicInt (if fourthDiffWeight n k > 0 then (knotHU2 q i k).1 else (knotHU2 q i k).2) s := by
     have h0 := heq 0; have h1 := heq 1; have h2 := heq 2; have h3 := heq 3

@@ -18,7 +18,7 @@ def knotAbs2Fast (m : ℤ) : ℤ × ℤ × ℤ × ℤ :=
   if m == 0 then (0, 0, 0, 0)
   else
     let am := m.natAbs
-    if am ≤ 1080 then
+    if am ≤ 1308 then
       let iv := knotPos2 am
       if m > 0 then ((iv.1 : ℤ), (iv.2.1 : ℤ), (iv.2.2.1 : ℤ), (iv.2.2.2 : ℤ))
       else ((iv.1 : ℤ), (iv.2.1 : ℤ), -(iv.2.2.2 : ℤ), -(iv.2.2.1 : ℤ))
@@ -28,7 +28,7 @@ def knotAbs1Fast (m : ℤ) : ℤ × ℤ × ℤ × ℤ :=
   if m == 0 then (0, 0, 0, 0)
   else
     let am2 := 2 * m.natAbs
-    if am2 ≤ 1080 then
+    if am2 ≤ 1308 then
       let iv := knotPos2 am2
       if m > 0 then ((iv.1 : ℤ), (iv.2.1 : ℤ), 2 * (iv.2.2.1 : ℤ), 2 * (iv.2.2.2 : ℤ))
       else ((iv.1 : ℤ), (iv.2.1 : ℤ), -(2 * (iv.2.2.2 : ℤ)), -(2 * (iv.2.2.1 : ℤ)))
@@ -86,9 +86,9 @@ def farConvLoop (n i : ℤ) (mode : Nat) (k : ℤ) : Nat → Cubic4 → Cubic4
 
 def farConv (n i : ℤ) (mode : Nat) : Cubic4 :=
   let an := n.natAbs
-  if an > 132 then (0, 0, 0, 0)
+  if an > 160 then (0, 0, 0, 0)
   else
-    let kMax := 134 - an
+    let kMax := 162 - an
     farConvLoop n i mode (-(kMax : ℤ)) (2 * kMax + 1) (0, 0, 0, 0)
 
 def farRow4 (j0 i0 : ℤ) (mode : Nat) : Row4 :=
@@ -107,7 +107,7 @@ def nearConvRange (n aNum : ℤ) (dw : Nat) (k : ℤ) : Nat → Cubic4 → Cubic
 
 def nearConv (n i aNum : ℤ) (dw : Nat) : Cubic4 :=
   let an := n.natAbs
-  if an > 132 then (0, 0, 0, 0)
+  if an > 160 then (0, 0, 0, 0)
   else
     let a1 := nearConvRange n aNum dw (-6) 13 (0, 0, 0, 0)
     let lo2 := max 7 (i - 3)
@@ -117,9 +117,9 @@ def nearConv (n i aNum : ℤ) (dw : Nat) : Cubic4 :=
 
 def exactConv (n aNum : ℤ) (dw : Nat) : Cubic4 :=
   let an := n.natAbs
-  if an > 132 then (0, 0, 0, 0)
+  if an > 160 then (0, 0, 0, 0)
   else
-    let kMax := 134 - an
+    let kMax := 162 - an
     nearConvRange n aNum dw (-(kMax : ℤ)) (2 * kMax + 1) (0, 0, 0, 0)
 
 def exactRow4Iv (j0 aNum : ℤ) (dw : Nat) : Row4Iv :=
@@ -195,7 +195,7 @@ private lemma knotAbs2Fast_sound (m : ℤ) :
     · subst hm0; rfl
     · have hmb : (m == 0) = false := by simp [hm0]
       simp only [hmb, Bool.false_eq_true, ↓reduceIte]
-      by_cases hle : m.natAbs ≤ 1080
+      by_cases hle : m.natAbs ≤ 1308
       · simp only [hle, ↓reduceIte]
         have heq := knotPos2_eq hle
         have ham0 : m.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hm0
@@ -222,7 +222,7 @@ private lemma knotAbs1Fast_sound (m : ℤ) :
     simpa [knotAbsRpowIv] using hb
   · have hmb : (m == 0) = false := by simp [hm0]
     simp only [hmb, Bool.false_eq_true, ↓reduceIte]
-    by_cases hle : 2 * m.natAbs ≤ 1080
+    by_cases hle : 2 * m.natAbs ≤ 1308
     · simp only [hle, ↓reduceIte]
       have hb := knotAbs2Fast_sound (2 * m)
       have h2eq : ((2 * m : ℤ) : ℝ) / 4 = (m : ℝ) / 2 := by push_cast; ring
@@ -382,7 +382,7 @@ lemma evalCubicInt_addScaled (acc c : Cubic4) (w : ℤ) (s : ℝ) :
     evalCubicInt (addScaledCubic acc c w) s = evalCubicInt acc s + (w : ℝ) * evalCubicInt c s := by
   dsimp only [evalCubicInt, addScaledCubic]; push_cast; ring
 
-lemma fourthDiffWeight_eq_zero_of_sum_gt {n k : ℤ} (h : 134 < |n| + |k|) :
+lemma fourthDiffWeight_eq_zero_of_sum_gt {n k : ℤ} (h : 162 < |n| + |k|) :
     fourthDiffWeight n k = 0 := by
   have hz : ∀ c : ℤ, -2 ≤ c → c ≤ 2 → coeffScaled (k + c) n = 0 := fun c hc1 hc2 => by
     refine coeffScaled_eq_zero_of_sum_gt ?_

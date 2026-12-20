@@ -141,30 +141,30 @@ lemma farConv_sound (n i : ℤ) (mode : Nat) {s : ℝ} (hs1 : -1 ≤ s) (hs2 : s
       | 1 => (i : ℝ) + (1 + s) / 4
       | _ => (i : ℝ) + (3 + s) / 4
     evalCubicInt (farConv n i mode) s / (4 * opScale) ≤
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
         if isNearKnot i k then 0 else (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
   unfold farConv; dsimp only
   split_ifs with hgt
-  · have hz : ∀ k ∈ Finset.Icc (-134 : ℤ) 134, fourthDiffWeight n k = 0 := fun k _ =>
+  · have hz : ∀ k ∈ Finset.Icc (-162 : ℤ) 162, fourthDiffWeight n k = 0 := fun k _ =>
       fourthDiffWeight_eq_zero_of_gt (by dsimp [nSup]; rw [← Int.natCast_natAbs]; exact_mod_cast hgt)
     rw [Finset.sum_eq_zero fun k hk => by simp [hz k hk]]; simp [evalCubicInt]
-  · have hloop := farConvLoop_sound n i mode hs1 hs2 (2 * (134 - n.natAbs) + 1) (-((134 - n.natAbs : Nat) : ℤ)) (0, 0, 0, 0)
+  · have hloop := farConvLoop_sound n i mode hs1 hs2 (2 * (162 - n.natAbs) + 1) (-((162 - n.natAbs : Nat) : ℤ)) (0, 0, 0, 0)
     have hz0 : evalCubicInt (0, 0, 0, 0) s = 0 := by simp [evalCubicInt]
     rw [hz0, sub_zero] at hloop
     refine le_trans hloop (le_of_eq ?_)
-    have hsub : (∑ k ∈ Finset.Ico (-((134 - n.natAbs : Nat) : ℤ))
-          (-((134 - n.natAbs : Nat) : ℤ) + ((2 * (134 - n.natAbs) + 1 : Nat) : ℤ)),
+    have hsub : (∑ k ∈ Finset.Ico (-((162 - n.natAbs : Nat) : ℤ))
+          (-((162 - n.natAbs : Nat) : ℤ) + ((2 * (162 - n.natAbs) + 1 : Nat) : ℤ)),
         if isNearKnot i k then (0 : ℝ) else (fourthDiffWeight n k : ℝ) * |modeU i mode s - k| ^ (3 - alphaVal)) =
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
         if isNearKnot i k then (0 : ℝ) else (fourthDiffWeight n k : ℝ) * |modeU i mode s - k| ^ (3 - alphaVal) := by
       refine Finset.sum_subset (fun k hk => ?_) (fun k _ hk => ?_)
       · rw [Finset.mem_Ico] at hk; rw [Finset.mem_Icc]; omega
       · rw [Finset.mem_Ico] at hk
-        have hgt134 : 134 < |n| + |k| := by
+        have hgt162 : 162 < |n| + |k| := by
           have hn : (n.natAbs : ℤ) = |n| := Int.natCast_natAbs n
-          have : (134 - n.natAbs : ℤ) < |k| := by rw [lt_abs]; omega
+          have : (162 - n.natAbs : ℤ) < |k| := by rw [lt_abs]; omega
           omega
-        simp [fourthDiffWeight_eq_zero_of_sum_gt hgt134]
+        simp [fourthDiffWeight_eq_zero_of_sum_gt hgt162]
     rw [hsub]
     refine Finset.sum_congr rfl fun k _ => ?_
     rcases mode with _ | _ | mode <;> simp [modeU]
@@ -172,12 +172,12 @@ lemma farConv_sound (n i : ℤ) (mode : Nat) {s : ℝ} (hs1 : -1 ≤ s) (hs2 : s
 lemma nearConv_sound (n i aNum : ℤ) (dw : Nat) (hi0 : 0 ≤ i) {s : ℝ} (hs1 : -1 ≤ s) (hs2 : s ≤ 1) :
     let u : ℝ := ((2 * aNum + 1 : ℤ) : ℝ) / ((1 <<< (dw + 1) : Nat) : ℝ) + s / ((1 <<< (dw + 1) : Nat) : ℝ)
     evalCubicInt (nearConv n i aNum dw) s / (4 * opScale) ≤
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
         if isNearKnot i k then (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) else 0 := by
   unfold nearConv; dsimp only
-  by_cases hgt : n.natAbs > 132
+  by_cases hgt : n.natAbs > 160
   · rw [ite_eq_left hgt]
-    have hz : ∀ k ∈ Finset.Icc (-134 : ℤ) 134, fourthDiffWeight n k = 0 := fun k _ =>
+    have hz : ∀ k ∈ Finset.Icc (-162 : ℤ) 162, fourthDiffWeight n k = 0 := fun k _ =>
       fourthDiffWeight_eq_zero_of_gt (by dsimp [nSup]; rw [← Int.natCast_natAbs]; exact_mod_cast hgt)
     rw [Finset.sum_eq_zero fun k hk => by simp [hz k hk]]; simp [evalCubicInt]
   · rw [ite_eq_right hgt]
@@ -186,18 +186,18 @@ lemma nearConv_sound (n i aNum : ℤ) (dw : Nat) (hi0 : 0 ≤ i) {s : ℝ} (hs1 
     have h1 := nearConvRange_sound n aNum dw hs1 hs2 13 (-6) (0, 0, 0, 0)
     have hz0 : evalCubicInt (0, 0, 0, 0) s = 0 := by simp [evalCubicInt]
     rw [hz0, sub_zero] at h1
-    have hzero_out : ∀ k : ℤ, k ∉ Finset.Icc (-134 : ℤ) 134 → f k = 0 := fun k hk => by
-      have hgt134 : 134 < |n| + |k| := by
+    have hzero_out : ∀ k : ℤ, k ∉ Finset.Icc (-162 : ℤ) 162 → f k = 0 := fun k hk => by
+      have hgt162 : 162 < |n| + |k| := by
         rw [Finset.mem_Icc] at hk
-        have : 134 < |k| := by rw [lt_abs]; omega
+        have : 162 < |k| := by rw [lt_abs]; omega
         linarith [abs_nonneg n]
-      dsimp [f]; simp [fourthDiffWeight_eq_zero_of_sum_gt hgt134]
+      dsimp [f]; simp [fourthDiffWeight_eq_zero_of_sum_gt hgt162]
     set a1 := nearConvRange n aNum dw (-6) 13 (0, 0, 0, 0)
     by_cases hlt : i + 4 < max 7 (i - 3)
     · rw [ite_eq_left hlt]
       refine le_trans h1 (le_of_eq ?_)
       have hsub : Finset.Ico (-6 : ℤ) ((-6 : ℤ) + (13 : Nat)) =
-          (Finset.Icc (-134 : ℤ) 134).filter (fun k => isNearKnot i k = true) := by
+          (Finset.Icc (-162 : ℤ) 162).filter (fun k => isNearKnot i k = true) := by
         ext k; simp only [Finset.mem_Ico, Finset.mem_filter, Finset.mem_Icc, isNearKnot, decide_eq_true_eq]
         omega
       rw [hsub, Finset.sum_filter]
@@ -219,10 +219,10 @@ lemma nearConv_sound (n i aNum : ℤ) (dw : Nat) (hi0 : 0 ≤ i) {s : ℝ} (hs1 
       rw [← Finset.sum_union hdisj]
       have hunion_eq : (∑ k ∈ Finset.Ico (-6 : ℤ) ((-6 : ℤ) + (13 : Nat)) ∪
             Finset.Ico (max 7 (i - 3)) (max 7 (i - 3) + ((i + 4 - max 7 (i - 3) + 1).toNat : ℤ)), f k) =
-          ∑ k ∈ (Finset.Icc (-134 : ℤ) 134).filter (fun k => isNearKnot i k = true), f k := by
+          ∑ k ∈ (Finset.Icc (-162 : ℤ) 162).filter (fun k => isNearKnot i k = true), f k := by
         let U := Finset.Ico (-6 : ℤ) ((-6 : ℤ) + (13 : Nat)) ∪
           Finset.Ico (max 7 (i - 3)) (max 7 (i - 3) + ((i + 4 - max 7 (i - 3) + 1).toNat : ℤ))
-        let V := (Finset.Icc (-134 : ℤ) 134).filter (fun k => isNearKnot i k = true)
+        let V := (Finset.Icc (-162 : ℤ) 162).filter (fun k => isNearKnot i k = true)
         have hV_sub : V ⊆ U := by
           intro k hk
           simp only [V, U, Finset.mem_filter, Finset.mem_Icc, Finset.mem_union, Finset.mem_Ico,
@@ -238,24 +238,24 @@ lemma nearConv_sound (n i aNum : ℤ) (dw : Nat) (hi0 : 0 ≤ i) {s : ℝ} (hs1 
 lemma exactConv_sound (n aNum : ℤ) (dw : Nat) {s : ℝ} (hs1 : -1 ≤ s) (hs2 : s ≤ 1) :
     let u : ℝ := ((2 * aNum + 1 : ℤ) : ℝ) / ((1 <<< (dw + 1) : Nat) : ℝ) + s / ((1 <<< (dw + 1) : Nat) : ℝ)
     evalCubicInt (exactConv n aNum dw) s / (4 * opScale) ≤
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
   unfold exactConv; dsimp only
   split_ifs with hgt
-  · have hz : ∀ k ∈ Finset.Icc (-134 : ℤ) 134, fourthDiffWeight n k = 0 := fun k _ =>
+  · have hz : ∀ k ∈ Finset.Icc (-162 : ℤ) 162, fourthDiffWeight n k = 0 := fun k _ =>
       fourthDiffWeight_eq_zero_of_gt (by dsimp [nSup]; rw [← Int.natCast_natAbs]; exact_mod_cast hgt)
     rw [Finset.sum_eq_zero fun k hk => by simp [hz k hk]]; simp [evalCubicInt]
-  · have hloop := nearConvRange_sound n aNum dw hs1 hs2 (2 * (134 - n.natAbs) + 1) (-((134 - n.natAbs : Nat) : ℤ)) (0, 0, 0, 0)
+  · have hloop := nearConvRange_sound n aNum dw hs1 hs2 (2 * (162 - n.natAbs) + 1) (-((162 - n.natAbs : Nat) : ℤ)) (0, 0, 0, 0)
     have hz0 : evalCubicInt (0, 0, 0, 0) s = 0 := by simp [evalCubicInt]
     rw [hz0, sub_zero] at hloop
     refine le_trans hloop (le_of_eq ?_)
     refine Finset.sum_subset (fun k hk => ?_) (fun k _ hk => ?_)
     · rw [Finset.mem_Ico] at hk; rw [Finset.mem_Icc]; omega
     · rw [Finset.mem_Ico] at hk
-      have hgt134 : 134 < |n| + |k| := by
+      have hgt162 : 162 < |n| + |k| := by
         have hn : (n.natAbs : ℤ) = |n| := Int.natCast_natAbs n
-        have : (134 - n.natAbs : ℤ) < |k| := by rw [lt_abs]; omega
+        have : (162 - n.natAbs : ℤ) < |k| := by rw [lt_abs]; omega
         omega
-      simp [fourthDiffWeight_eq_zero_of_sum_gt hgt134]
+      simp [fourthDiffWeight_eq_zero_of_sum_gt hgt162]
 
 def Row4Valid (j0 aNum : ℤ) (dw : Nat) (r : Row4Iv) : Prop :=
   ∀ b : Fin 4, ∃ q : Fin 4 → ℝ,
@@ -263,7 +263,7 @@ def Row4Valid (j0 aNum : ℤ) (dw : Nat) (r : Row4Iv) : Prop :=
     ∀ {s : ℝ}, -1 ≤ s → s ≤ 1 →
       let u : ℝ := ((2 * aNum + 1 : ℤ) : ℝ) / ((1 <<< (dw + 1) : Nat) : ℝ) + s / ((1 <<< (dw + 1) : Nat) : ℝ)
       (∑ k : Fin 4, q k * s ^ (k : ℕ)) / (4 * opScale) ≤
-        (1 / (coeffDen : ℝ)) * ∑ k ∈ Finset.Icc (-134 : ℤ) 134,
+        (1 / (coeffDen : ℝ)) * ∑ k ∈ Finset.Icc (-162 : ℤ) 162,
           (fourthDiffWeight (j0 + (b : ℕ) - 1) k : ℝ) * |u - k| ^ (3 - alphaVal)
 
 private lemma divCoeffDenIv_valid {lo hi : Cubic4} {q0 q1 q2 q3 : ℝ}
@@ -297,7 +297,7 @@ lemma exactRow4Iv_valid (j0 aNum : ℤ) (dw : Nat) :
       ∀ {s : ℝ}, -1 ≤ s → s ≤ 1 →
         let u : ℝ := ((2 * aNum + 1 : ℤ) : ℝ) / ((1 <<< (dw + 1) : Nat) : ℝ) + s / ((1 <<< (dw + 1) : Nat) : ℝ)
         (∑ k : Fin 4, q k * s ^ (k : ℕ)) / (4 * opScale) ≤
-          (1 / (coeffDen : ℝ)) * ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
+          (1 / (coeffDen : ℝ)) * ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
     intro n
     set c := exactConv n aNum dw
     refine ⟨fun k => match k.1 with
@@ -342,7 +342,7 @@ lemma row4IvFromFar_valid {j0 i0 aNum : ℤ} {dw mode : Nat} {shNum Dsh : ℤ}
       ∀ {s : ℝ}, -1 ≤ s → s ≤ 1 →
         let u : ℝ := ((2 * aNum + 1 : ℤ) : ℝ) / ((1 <<< (dw + 1) : Nat) : ℝ) + s / ((1 <<< (dw + 1) : Nat) : ℝ)
         (∑ k : Fin 4, q k * s ^ (k : ℕ)) / (4 * opScale) ≤
-          (1 / (coeffDen : ℝ)) * ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
+          (1 / (coeffDen : ℝ)) * ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |u - k| ^ (3 - alphaVal) := by
     intro n
     set fc := farConv n i0 mode
     set nc := nearConv n i0 aNum dw

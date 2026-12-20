@@ -70,9 +70,12 @@ def extNodesGen (xn xd yn yd : Nat) : List (Nat × Nat) :=
       let rec leftAux : List Nat → List (Nat × Nat) → List (Nat × Nat)
         | [], acc => acc
         | sh :: shs, acc =>
-            let p1 := normFrac (ycN * lD * (1 <<< sh) + lN * ycD) (ycD * lD * (1 <<< sh))
-            let p2 := normFrac (ycN * lD * (1 <<< (sh + 1)) + 3 * lN * ycD) (ycD * lD * (1 <<< (sh + 1)))
-            leftAux shs (p2 :: p1 :: acc)
+            let d := 1 <<< (sh + 2)
+            let p4 := normFrac (ycN * lD * d + 4 * lN * ycD) (ycD * lD * d)
+            let p5 := normFrac (ycN * lD * d + 5 * lN * ycD) (ycD * lD * d)
+            let p6 := normFrac (ycN * lD * d + 6 * lN * ycD) (ycD * lD * d)
+            let p7 := normFrac (ycN * lD * d + 7 * lN * ycD) (ycD * lD * d)
+            leftAux shs (p7 :: p6 :: p5 :: p4 :: acc)
       let leftRev := leftAux [7, 6, 5, 4, 3, 2, 1] [(ycN, ycD)]
       let leftPts := (mid :: leftRev).reverse
       let epsN := 20 * (xn * yd + yn * xd) - 33 * xd * yd
@@ -82,13 +85,17 @@ def extNodesGen (xn xd yn yd : Nat) : List (Nat × Nat) :=
       let rec rightLoop : Nat → Nat → Nat → List (Nat × Nat) → List (Nat × Nat)
         | 0, _, _, acc => acc
         | fuel + 1, cNum, cDen, acc =>
-            let a1 := normFrac (3 * cNum) (2 * cDen)
+            let a1 := normFrac (5 * cNum) (4 * cDen)
             let acc1 := if a1.1 * uMidD < uMidN * a1.2 then a1 :: acc else acc
-            let a2 := normFrac (2 * cNum) cDen
-            if a2.1 * uMidD < uMidN * a2.2 then rightLoop fuel a2.1 a2.2 (a2 :: acc1)
-            else acc1
+            let a2 := normFrac (3 * cNum) (2 * cDen)
+            let acc2 := if a2.1 * uMidD < uMidN * a2.2 then a2 :: acc1 else acc1
+            let a3 := normFrac (7 * cNum) (4 * cDen)
+            let acc3 := if a3.1 * uMidD < uMidN * a3.2 then a3 :: acc2 else acc2
+            let a4 := normFrac (2 * cNum) cDen
+            if a4.1 * uMidD < uMidN * a4.2 then rightLoop fuel a4.1 a4.2 (a4 :: acc3)
+            else acc3
       let eps0 := normFrac epsN epsD
-      let uList := rightLoop 16 eps0.1 eps0.2 [eps0]
+      let uList := rightLoop 20 eps0.1 eps0.2 [eps0]
       let rightPts := uList.map fun (un, ud) =>
         normFrac ((xn * yd + yn * xd) * ud - un * xd * yd) (xd * yd * ud)
       leftPts ++ rightPts

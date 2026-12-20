@@ -237,15 +237,15 @@ lemma buildSplineNet_sound {i j ax ay : ℤ} {dwx dwy : Nat} {vx vy : Row4Iv}
     rw [hpoly_eq]
     have hfac_rhs : 2 * ((∑ b : Fin 4, bspline1D (v - (j + (b : ℕ) - 1 : ℤ)) *
           (hVal ^ (-alphaVal) / (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-            ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight (j + (b : ℕ) - 1) k : ℝ) * |u - k| ^ (3 - alphaVal))) +
+            ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight (j + (b : ℕ) - 1) k : ℝ) * |u - k| ^ (3 - alphaVal))) +
           (∑ b : Fin 4, bspline1D (u - (i + (b : ℕ) - 1 : ℤ)) *
           (hVal ^ (-alphaVal) / (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-            ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight (i + (b : ℕ) - 1) k : ℝ) * |v - k| ^ (3 - alphaVal)))) =
+            ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight (i + (b : ℕ) - 1) k : ℝ) * |v - k| ^ (3 - alphaVal)))) =
         fac * ∑ b : Fin 4,
           (cubicBSplinePiece b (v - j) * ((1 / (coeffDen : ℝ)) *
-            ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight (j + (b : ℕ) - 1) k : ℝ) * |u - k| ^ (3 - alphaVal)) +
+            ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight (j + (b : ℕ) - 1) k : ℝ) * |u - k| ^ (3 - alphaVal)) +
            cubicBSplinePiece b (u - i) * ((1 / (coeffDen : ℝ)) *
-            ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight (i + (b : ℕ) - 1) k : ℝ) * |v - k| ^ (3 - alphaVal))) := by
+            ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight (i + (b : ℕ) - 1) k : ℝ) * |v - k| ^ (3 - alphaVal))) := by
       rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun b _ => ?_
       have hbv : bspline1D (v - (j + (b : ℕ) - 1 : ℤ)) = cubicBSplinePiece b (v - j) := by

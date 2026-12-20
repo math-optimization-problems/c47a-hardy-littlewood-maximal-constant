@@ -49,7 +49,7 @@ lemma coeffScaled_eq_zero_of_sum_gt {m n : ℤ} (hmn : (nSup : ℤ) < |m| + |n|)
   simp only [ite_eq_right_iff]; intro hle; omega
 
 noncomputable def kSpline (x y : ℝ) : ℝ :=
-  ∑ m ∈ Finset.Icc (-132 : ℤ) 132, ∑ n ∈ Finset.Icc (-132 : ℤ) 132,
+  ∑ m ∈ Finset.Icc (-160 : ℤ) 160, ∑ n ∈ Finset.Icc (-160 : ℤ) 160,
     ((coeffScaled m n : ℝ) / coeffDen) * bspline1D (x / hVal - m) * bspline1D (y / hVal - n)
 
 noncomputable def kCand (x y : ℝ) : ℝ :=
@@ -80,7 +80,7 @@ lemma kSpline_neg_fst (x y : ℝ) : kSpline (-x) y = kSpline x y := by
 lemma kSpline_neg_snd (x y : ℝ) : kSpline x (-y) = kSpline x y := by
   rw [← kSpline_swap, kSpline_neg_fst, kSpline_swap]
 
-lemma kSpline_zero_of_outside {x y : ℝ} (hgt : 134 * hVal ≤ |x| ∨ 134 * hVal ≤ |y|) :
+lemma kSpline_zero_of_outside {x y : ℝ} (hgt : 162 * hVal ≤ |x| ∨ 162 * hVal ≤ |y|) :
     kSpline x y = 0 := by
   dsimp only [kSpline]
   refine Finset.sum_eq_zero fun m hm => Finset.sum_eq_zero fun n hn => ?_
@@ -88,28 +88,28 @@ lemma kSpline_zero_of_outside {x y : ℝ} (hgt : 134 * hVal ≤ |x| ∨ 134 * hV
   rcases Finset.mem_Icc.mp hn with ⟨hn1, hn2⟩
   rcases hgt with hx | hy
   · have hmabs : 2 ≤ |x / hVal - m| := by
-      have : |x| / hVal ≥ 134 := (le_div_iff₀ hVal_pos).mpr (by linarith)
-      have hma : |(m : ℝ)| ≤ 132 := abs_le.mpr ⟨by exact_mod_cast hm1, by exact_mod_cast hm2⟩
+      have : |x| / hVal ≥ 162 := (le_div_iff₀ hVal_pos).mpr (by linarith)
+      have hma : |(m : ℝ)| ≤ 160 := abs_le.mpr ⟨by exact_mod_cast hm1, by exact_mod_cast hm2⟩
       have htri := abs_sub_abs_le_abs_sub (x / hVal) (m : ℝ)
       rw [abs_div, abs_of_pos hVal_pos] at htri
       linarith [le_abs_self (|x| / hVal - |(m : ℝ)|)]
     rw [bspline1D_zero_of_abs_ge_two hmabs, mul_zero, zero_mul]
   · have hnabs : 2 ≤ |y / hVal - n| := by
-      have : |y| / hVal ≥ 134 := (le_div_iff₀ hVal_pos).mpr (by linarith)
-      have hna : |(n : ℝ)| ≤ 132 := abs_le.mpr ⟨by exact_mod_cast hn1, by exact_mod_cast hn2⟩
+      have : |y| / hVal ≥ 162 := (le_div_iff₀ hVal_pos).mpr (by linarith)
+      have hna : |(n : ℝ)| ≤ 160 := abs_le.mpr ⟨by exact_mod_cast hn1, by exact_mod_cast hn2⟩
       have htri := abs_sub_abs_le_abs_sub (y / hVal) (n : ℝ)
       rw [abs_div, abs_of_pos hVal_pos] at htri
       linarith [le_abs_self (|y| / hVal - |(n : ℝ)|)]
     rw [bspline1D_zero_of_abs_ge_two hnabs, mul_zero]
 
 lemma sum_coeffScaled_fourthDiff (n : ℤ) (f : ℤ → ℝ) :
-    (∑ m ∈ Finset.Icc (-132 : ℤ) 132, (coeffScaled m n : ℝ) *
+    (∑ m ∈ Finset.Icc (-160 : ℤ) 160, (coeffScaled m n : ℝ) *
         (f (m - 2) - 4 * f (m - 1) + 6 * f m - 4 * f (m + 1) + f (m + 2))) =
-      ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * f k := by
-  have hzero : ∀ {m : ℤ}, 132 < |m| → (coeffScaled m n : ℝ) = 0 := fun h => by
+      ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * f k := by
+  have hzero : ∀ {m : ℤ}, 160 < |m| → (coeffScaled m n : ℝ) = 0 := fun h => by
     exact_mod_cast coeffScaled_eq_zero_of_gt (by simpa [nSup] using h)
-  let S : Finset ℤ := Finset.Icc (-136 : ℤ) 136
-  have hext : (∑ m ∈ Finset.Icc (-132 : ℤ) 132, (coeffScaled m n : ℝ) *
+  let S : Finset ℤ := Finset.Icc (-164 : ℤ) 164
+  have hext : (∑ m ∈ Finset.Icc (-160 : ℤ) 160, (coeffScaled m n : ℝ) *
       (f (m - 2) - 4 * f (m - 1) + 6 * f m - 4 * f (m + 1) + f (m + 2))) =
       ∑ m ∈ S, (coeffScaled m n : ℝ) *
         (f (m - 2) - 4 * f (m - 1) + 6 * f m - 4 * f (m + 1) + f (m + 2)) := by
@@ -118,11 +118,11 @@ lemma sum_coeffScaled_fourthDiff (n : ℤ) (f : ℤ → ℝ) :
   rw [hext]
   have shift : ∀ c : ℤ, -2 ≤ c → c ≤ 2 →
       (∑ m ∈ S, (coeffScaled m n : ℝ) * f (m + c)) =
-        ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (coeffScaled (k - c) n : ℝ) * f k := by
+        ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (coeffScaled (k - c) n : ℝ) * f k := by
     intro c hc1 hc2
     have h1 : (∑ m ∈ S, (coeffScaled m n : ℝ) * f (m + c)) =
-        ∑ m ∈ Finset.Icc ((-134 : ℤ) - c) (134 - c), (coeffScaled m n : ℝ) * f (m + c) := by
-      rcases le_or_gt (134 - c) 136 with _ | _
+        ∑ m ∈ Finset.Icc ((-162 : ℤ) - c) (162 - c), (coeffScaled m n : ℝ) * f (m + c) := by
+      rcases le_or_gt (162 - c) 164 with _ | _
       · refine (Finset.sum_subset (Finset.Icc_subset_Icc (by omega) (by omega)) fun m _ hm => ?_).symm
         rw [hzero (by rw [Finset.mem_Icc] at hm; rw [lt_abs]; omega), zero_mul]
       · omega
@@ -174,17 +174,17 @@ lemma hxOp_bspline1D_integrable (m : ℤ) (x y : ℝ) :
 
 private lemma hxIntegrand_kSpline_eq (x y s : ℝ) :
     hxIntegrand (fun a => kSpline a.1 a.2) x y s =
-      ∑ n ∈ Finset.Icc (-132 : ℤ) 132, ∑ m ∈ Finset.Icc (-132 : ℤ) 132,
+      ∑ n ∈ Finset.Icc (-160 : ℤ) 160, ∑ m ∈ Finset.Icc (-160 : ℤ) 160,
         (((coeffScaled m n : ℝ) / coeffDen) * bspline1D (y / hVal - n)) *
           hxIntegrand (fun a => bspline1D (a.1 / hVal - m)) x y s := by
   dsimp only [hxIntegrand, kSpline]
-  have hcomm2 : (∑ m ∈ Finset.Icc (-132 : ℤ) 132, ∑ n ∈ Finset.Icc (-132 : ℤ) 132,
+  have hcomm2 : (∑ m ∈ Finset.Icc (-160 : ℤ) 160, ∑ n ∈ Finset.Icc (-160 : ℤ) 160,
         ((coeffScaled m n : ℝ) / coeffDen) * bspline1D ((x + s) / hVal - m) * bspline1D (y / hVal - n)) +
-      (∑ m ∈ Finset.Icc (-132 : ℤ) 132, ∑ n ∈ Finset.Icc (-132 : ℤ) 132,
+      (∑ m ∈ Finset.Icc (-160 : ℤ) 160, ∑ n ∈ Finset.Icc (-160 : ℤ) 160,
         ((coeffScaled m n : ℝ) / coeffDen) * bspline1D ((x - s) / hVal - m) * bspline1D (y / hVal - n)) -
-      2 * (∑ m ∈ Finset.Icc (-132 : ℤ) 132, ∑ n ∈ Finset.Icc (-132 : ℤ) 132,
+      2 * (∑ m ∈ Finset.Icc (-160 : ℤ) 160, ∑ n ∈ Finset.Icc (-160 : ℤ) 160,
         ((coeffScaled m n : ℝ) / coeffDen) * bspline1D (x / hVal - m) * bspline1D (y / hVal - n)) =
-      ∑ n ∈ Finset.Icc (-132 : ℤ) 132, ∑ m ∈ Finset.Icc (-132 : ℤ) 132,
+      ∑ n ∈ Finset.Icc (-160 : ℤ) 160, ∑ m ∈ Finset.Icc (-160 : ℤ) 160,
         (((coeffScaled m n : ℝ) / coeffDen) * bspline1D (y / hVal - n)) *
           (bspline1D ((x + s) / hVal - m) + bspline1D ((x - s) / hVal - m) -
             2 * bspline1D (x / hVal - m)) := by
@@ -199,7 +199,7 @@ private lemma hxIntegrand_kSpline_eq (x y s : ℝ) :
 
 lemma hxOp_kSpline_integrable (x y : ℝ) :
     IntegrableOn (hxIntegrand (fun a => kSpline a.1 a.2) x y) (Set.Ioi (0 : ℝ)) := by
-  let S : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+  let S : Finset ℤ := Finset.Icc (-160 : ℤ) 160
   have hinner : ∀ n ∈ S, IntegrableOn (fun s => ∑ m ∈ S,
       (((coeffScaled m n : ℝ) / coeffDen) * bspline1D (y / hVal - n)) *
         hxIntegrand (fun a => bspline1D (a.1 / hVal - m)) x y s) (Set.Ioi (0 : ℝ)) := fun n _ =>
@@ -210,11 +210,11 @@ lemma hxOp_kSpline_integrable (x y : ℝ) :
 
 theorem hxOp_kSpline_eq (x y : ℝ) :
     hxOp (fun a => kSpline a.1 a.2) x y =
-      ∑ n ∈ Finset.Icc (-132 : ℤ) 132,
+      ∑ n ∈ Finset.Icc (-160 : ℤ) 160,
         bspline1D (y / hVal - n) * (hVal ^ (-alphaVal) /
           (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-          ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
-  let S : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+          ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
+  let S : Finset ℤ := Finset.Icc (-160 : ℤ) 160
   have hterm : ∀ n ∈ S, ∀ m ∈ S, IntegrableOn (fun s =>
       (((coeffScaled m n : ℝ) / coeffDen) * bspline1D (y / hVal - n)) *
         hxIntegrand (fun a => bspline1D (a.1 / hVal - m)) x y s) (Set.Ioi (0 : ℝ)) := fun n _ m _ =>
@@ -272,16 +272,16 @@ lemma hxOp_kSpline_local {x y : ℝ} {j : ℤ} (hj1 : (j : ℝ) ≤ y / hVal) (h
       ∑ n ∈ Finset.Icc (j - 1) (j + 2),
         bspline1D (y / hVal - n) * (hVal ^ (-alphaVal) /
           (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-          ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
+          ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
   rw [hxOp_kSpline_eq]
-  let S1 : Finset ℤ := Finset.Icc (-132 : ℤ) 132
+  let S1 : Finset ℤ := Finset.Icc (-160 : ℤ) 160
   let S2 : Finset ℤ := Finset.Icc (j - 1) (j + 2)
   have hsub1 : (∑ n ∈ S1 ∩ S2, bspline1D (y / hVal - n) * (hVal ^ (-alphaVal) /
         (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-        ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal))) =
+        ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal))) =
       ∑ n ∈ S1, bspline1D (y / hVal - n) * (hVal ^ (-alphaVal) /
         (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-        ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
+        ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
     refine Finset.sum_subset Finset.inter_subset_left fun n hn1 hn => ?_
     rw [Finset.mem_inter, not_and_or] at hn
     rcases hn with h | h
@@ -289,10 +289,10 @@ lemma hxOp_kSpline_local {x y : ℝ} {j : ℤ} (hj1 : (j : ℝ) ≤ y / hVal) (h
     · rw [bspline1D_eq_zero_of_sub_notMem_Icc hj1 hj2 h, zero_mul]
   have hsub2 : (∑ n ∈ S1 ∩ S2, bspline1D (y / hVal - n) * (hVal ^ (-alphaVal) /
         (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-        ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal))) =
+        ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal))) =
       ∑ n ∈ S2, bspline1D (y / hVal - n) * (hVal ^ (-alphaVal) /
         (coeffDen * alphaVal * (alphaVal - 1) * (2 - alphaVal) * (3 - alphaVal)) *
-        ∑ k ∈ Finset.Icc (-134 : ℤ) 134, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
+        ∑ k ∈ Finset.Icc (-162 : ℤ) 162, (fourthDiffWeight n k : ℝ) * |x / hVal - k| ^ (3 - alphaVal)) := by
     refine Finset.sum_subset Finset.inter_subset_right fun n _ hn => ?_
     rw [Finset.mem_inter, not_and_or] at hn
     rcases hn with h | h
@@ -321,10 +321,10 @@ lemma kCand_neg_fst (x y : ℝ) : kCand (-x) y = kCand x y := by
 lemma kCand_neg_snd (x y : ℝ) : kCand x (-y) = kCand x y := by
   rw [← kCand_swap, kCand_neg_fst, kCand_swap]
 
-lemma kCand_zero_of_outside {x y : ℝ} (hgt : 134 * hVal ≤ |x| ∨ 134 * hVal ≤ |y|) :
+lemma kCand_zero_of_outside {x y : ℝ} (hgt : 162 * hVal ≤ |x| ∨ 162 * hVal ≤ |y|) :
     kCand x y = 0 := by
   have hr : rVal < |x| + |y| := by
-    have hrval : rVal < 134 * hVal := by norm_num [rVal, hVal, hInv]
+    have hrval : rVal < 162 * hVal := by norm_num [rVal, hVal, hInv]
     rcases hgt with h | h <;> linarith [abs_nonneg x, abs_nonneg y]
   dsimp only [kCand, kRad]
   have hnle : ¬(|x| + |y| ≤ rVal) := not_le_of_gt hr

@@ -2,10 +2,10 @@
 version: "v0.4"
 
 project:
-  name: "Upper Bound on the 2D Centered Hardy-Littlewood Maximal Constant (C_47 <= 3589013 / 1000000)"
+  name: "Upper Bound on the 2D Centered Hardy-Littlewood Maximal Constant (C_47 <= 3588453 / 1000000)"
   description: >-
     Unconditional Lean 4.36.0 and Mathlib v4.36.0 formalization proving the weak-type
-    (1, 1) upper bound C_47 <= 3589013 / 1000000 = 3.589013 for the centered
+    (1, 1) upper bound C_47 <= 3588453 / 1000000 = 3.588453 for the centered
     Hardy-Littlewood maximal operator associated to axis-parallel squares in R^2
     (teorth/optimizationproblems constant 47a). Adapts Lin's partial-balayage
     comparison principle and the truncated radial power plus cubic B-spline
@@ -103,6 +103,10 @@ sources:
     note: "Prior tabulated candidate upper bound C_47 <= 1149/320 = 3.590625* ([Pinho2026c])."
   - title: "Optimization Problems: Constant 47a (2D Centered Hardy-Littlewood Maximal Constant)"
     contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
       - name: "Terence Tao"
         role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/47a.html"
@@ -120,6 +124,11 @@ related_formalizations:
       https://github.com/CoolRmal/centered-maximal-constant); our formalization
       adopts the comparison principle with Tomar's spline-plus-radial kernel
       family refined to grid spacing h = 1/64.
+  - id: "https://github.com/math-optimization-problems/c47a-hardy-littlewood-maximal-constant/tree/1bfa22bab5b515b0d1e1b55a5fa16c3091f1f04b/upper-bound-lean"
+    relationship: "supersedes"
+    note: >-
+      Supersedes the earlier upper-bound-lean/ version by the same author
+      proving C_47 <= 3589013 / 1000000 = 3.589013 (commit 1bfa22bab5b5).
 
 automation:
   methods:
@@ -136,7 +145,7 @@ automation:
 status:
   scope: >-
     Unconditionally proves solution : C47aHardyLittlewoodUB.TargetStatement in Lean 4.36.0
-    with Mathlib v4.36.0: IsWeakType11Const (3589013 / 1000000) and C_47 <= 3589013 / 1000000.
+    with Mathlib v4.36.0: IsWeakType11Const (3588453 / 1000000) and C_47 <= 3588453 / 1000000.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

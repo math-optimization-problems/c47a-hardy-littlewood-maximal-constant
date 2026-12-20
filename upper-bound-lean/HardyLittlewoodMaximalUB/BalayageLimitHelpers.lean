@@ -16,7 +16,7 @@ private instance volume_prod_isAddHaar_helpers : (volume : Measure (ℝ × ℝ))
 private instance volume_prod_isNegInv_helpers : (volume : Measure (ℝ × ℝ)).IsNegInvariant := by
   rw [Measure.volume_eq_prod]; infer_instance
 
-noncomputable def c47TargetConst : ℝ := (3589013 : ℝ) / 1000000
+noncomputable def c47TargetConst : ℝ := (3588453 : ℝ) / 1000000
 
 noncomputable def phiScaled (θ r : ℝ) (x₀ x : ℝ × ℝ) : ℝ :=
   kCandMoll θ (r⁻¹ • (x - x₀))

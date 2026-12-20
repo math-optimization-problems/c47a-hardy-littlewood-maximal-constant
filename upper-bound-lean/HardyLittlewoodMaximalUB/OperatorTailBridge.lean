@@ -11,7 +11,7 @@ open MeasureTheory
 namespace C47aHardyLittlewoodUB
 
 def tailWDen : Nat := 131072
-def tailWMax : Nat := 16777216
+def tailWMax : Nat := 67108864
 
 def pochTailNum (k : Nat) : Nat :=
   match k with
@@ -27,11 +27,10 @@ def pochTailDen (k : Nat) : Nat :=
   | 2 => 1600
   | _ => 64000
 
-def rem128Hi (k : Nat) : Nat :=
+def rem512Hi (k : Nat) : Nat :=
   match k with
-  | 0 => 5000000
-  | 1 => 40000
-  | _ => 10000
+  | 0 => 200000
+  | _ => 1000
 
 def tailF0Iv (dNum dDen wIdx k : Nat) : Nat × Nat :=
   let (rLo, rHi) := powNeg47Iv (1081344 + 5 * wIdx) 655360 1
@@ -72,7 +71,7 @@ def tailFoldCM4 (dNum dDen k : Nat) (accLo accHi : Int) (cur : Nat) : List Nat �
       tailFoldCM4 dNum dDen k (accLo + pLo) (accHi + pHi) w rest
 
 def tailEvalDeriv (dNum dDen k : Nat) (ws : List Nat) : Int × Int :=
-  let (iLo, iHi) := tailFoldCM4 dNum dDen k 0 (rem128Hi k : Int) 0 ws
+  let (iLo, iHi) := tailFoldCM4 dNum dDen k 0 (rem512Hi k : Int) 0 ws
   let pn : Int := (pochTailNum k : Int)
   let pd : Int := (pochTailDen k : Int)
   let tLo : Int := Int.ediv (iLo * pn) pd
@@ -88,11 +87,19 @@ def tailActiveWNodesAux : Nat → Nat → Nat → List Nat
         let w2 := min tailWMax (w1 + step)
         let w3 := min tailWMax (w2 + step)
         let w4 := min tailWMax (w3 + step)
-        let tail := if w4 ≥ tailWMax then [] else tailActiveWNodesAux fuel w4 (step * 2)
+        let w5 := min tailWMax (w4 + step)
+        let w6 := min tailWMax (w5 + step)
+        let w7 := min tailWMax (w6 + step)
+        let w8 := min tailWMax (w7 + step)
+        let tail := if w8 ≥ tailWMax then [] else tailActiveWNodesAux fuel w8 (step * 2)
         if w1 ≥ tailWMax then [tailWMax]
         else if w2 ≥ tailWMax then [w1, tailWMax]
         else if w3 ≥ tailWMax then [w1, w2, tailWMax]
-        else w1 :: w2 :: w3 :: w4 :: tail
+        else if w4 ≥ tailWMax then [w1, w2, w3, tailWMax]
+        else if w5 ≥ tailWMax then [w1, w2, w3, w4, tailWMax]
+        else if w6 ≥ tailWMax then [w1, w2, w3, w4, w5, tailWMax]
+        else if w7 ≥ tailWMax then [w1, w2, w3, w4, w5, w6, tailWMax]
+        else w1 :: w2 :: w3 :: w4 :: w5 :: w6 :: w7 :: w8 :: tail
 
 def tailActiveWNodes (dNum dDen : Nat) : List Nat :=
   let bn : Int := (Nat.log2 dNum : Int)
@@ -101,9 +108,9 @@ def tailActiveWNodes (dNum dDen : Nat) : List Nat :=
   let lg : Int :=
     if diff ≥ 0 then (if dNum ≥ (dDen <<< diff.toNat) then diff else diff - 1)
     else (if (dNum <<< (-diff).toNat) ≥ dDen then diff else diff - 1)
-  let sExp : Int := max (-16) (min (-4) (lg - 2))
+  let sExp : Int := max (-16) (min (-6) (lg - 4))
   let step : Nat := 1 <<< (17 + sExp).toNat
-  tailActiveWNodesAux 30 0 step
+  tailActiveWNodesAux 44 0 step
 
 private lemma tailF0Iv_sound {dNum dDen : Nat} (wIdx k : Nat) (hn : 0 < dNum) (hd : 0 < dDen) :
     let d : ℝ := (dNum : ℝ) / dDen
@@ -275,13 +282,13 @@ private lemma tailFoldCM4_sound {dNum dDen : Nat} (k : Nat) (hn : 0 < dNum) (hd 
       tailValidNodes cur ws = true →
       let d : ℝ := (dNum : ℝ) / dDen
       let res := tailFoldCM4 dNum dDen k accLo accHi cur ws
-      ((res.1 - accLo : ℤ) : ℝ) / opScale ≤ (∫ w in ((cur : ℝ) / tailWDen)..(128 : ℝ), tailWeight k d w) ∧
-        (∫ w in ((cur : ℝ) / tailWDen)..(128 : ℝ), tailWeight k d w) ≤ ((res.2 - accHi : ℤ) : ℝ) / opScale
+      ((res.1 - accLo : ℤ) : ℝ) / opScale ≤ (∫ w in ((cur : ℝ) / tailWDen)..(512 : ℝ), tailWeight k d w) ∧
+        (∫ w in ((cur : ℝ) / tailWDen)..(512 : ℝ), tailWeight k d w) ≤ ((res.2 - accHi : ℤ) : ℝ) / opScale
   | [], cur, accLo, accHi, hv => by
       simp only [tailValidNodes, beq_iff_eq] at hv
       subst hv
-      have h128 : ((tailWMax : ℝ) / tailWDen) = 128 := by norm_num [tailWMax, tailWDen]
-      simp only [tailFoldCM4, h128, intervalIntegral.integral_same, sub_self, Int.cast_zero, zero_div, le_rfl, and_self]
+      have h512 : ((tailWMax : ℝ) / tailWDen) = 512 := by norm_num [tailWMax, tailWDen]
+      simp only [tailFoldCM4, h512, intervalIntegral.integral_same, sub_self, Int.cast_zero, zero_div, le_rfl, and_self]
   | w :: rest, cur, accLo, accHi, hv => by
       simp only [tailValidNodes, Bool.and_eq_true, decide_eq_true_iff] at hv
       rcases hv with ⟨⟨hle, hev⟩, hrest⟩
@@ -294,18 +301,18 @@ private lemma tailFoldCM4_sound {dNum dDen : Nat} (k : Nat) (hn : 0 < dNum) (hd 
           ((continuousAt_const.add continuousAt_id).rpow_const
             (Or.inl (by linarith [show (0 : ℝ) < (dNum : ℝ) / dDen by positivity, Set.mem_Ici.mp hx] :
               (dNum : ℝ) / dDen + x ≠ 0)))).continuousWithinAt
-      have hhi : (w : ℝ) / tailWDen ≤ 128 := by
-        have h128 : (tailWMax : ℝ) / tailWDen = 128 := by norm_num [tailWMax, tailWDen]
+      have hhi : (w : ℝ) / tailWDen ≤ 512 := by
+        have h512 : (tailWMax : ℝ) / tailWDen = 512 := by norm_num [tailWMax, tailWDen]
         have hle_max : ∀ (l : List Nat) (c : Nat), tailValidNodes c l = true → c ≤ tailWMax := by
           intro l; induction l with
           | nil => intro c hc; simp only [tailValidNodes, beq_iff_eq] at hc; omega
           | cons u t ih =>
               intro c hc; simp only [tailValidNodes, Bool.and_eq_true, decide_eq_true_iff] at hc
               exact le_trans hc.1.1 (ih u hc.2)
-        rw [← h128]; exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (hle_max rest w hrest)) (by dsimp [tailWDen]; positivity)
+        rw [← h512]; exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (hle_max rest w hrest)) (by dsimp [tailWDen]; positivity)
       have h_i1 : IntervalIntegrable (tailWeight k ((dNum : ℝ) / dDen)) volume ((cur : ℝ) / tailWDen) ((w : ℝ) / tailWDen) :=
         (hcont.mono (fun x hx => by rw [Set.uIcc_of_le (div_le_div_of_nonneg_right (Nat.cast_le.mpr hle) (by dsimp [tailWDen]; positivity))] at hx; exact le_trans (by positivity) hx.1)).intervalIntegrable
-      have h_i2 : IntervalIntegrable (tailWeight k ((dNum : ℝ) / dDen)) volume ((w : ℝ) / tailWDen) 128 :=
+      have h_i2 : IntervalIntegrable (tailWeight k ((dNum : ℝ) / dDen)) volume ((w : ℝ) / tailWDen) 512 :=
         (hcont.mono (fun x hx => by rw [Set.uIcc_of_le hhi] at hx; exact le_trans (by positivity) hx.1)).intervalIntegrable
       have hadd := intervalIntegral.integral_add_adjacent_intervals h_i1 h_i2
       unfold tailFoldCM4
@@ -318,44 +325,44 @@ private lemma tailFoldCM4_sound {dNum dDen : Nat} (k : Nat) (hn : 0 < dNum) (hd 
         push_cast; ring
       rw [e1, e2]; constructor <;> linarith
 
-private lemma rem128Hi_bound {k : Nat} (hk : k ≤ 3) :
-    (2 * alphaVal + k)⁻¹ * (128 : ℝ) ^ (-2 * alphaVal - k) ≤ (rem128Hi k : ℝ) / opScale := by
-  have h128_eq : (128 : ℝ) ^ (-2 * alphaVal) = (1 / 65536 : ℝ) * (2 : ℝ) ^ (-(9 : ℝ) / 20) := by
-    have h1 : (128 : ℝ) = (2 : ℝ) ^ (7 : ℝ) := by norm_num
+private lemma rem512Hi_bound {k : Nat} (hk : k ≤ 3) :
+    (2 * alphaVal + k)⁻¹ * (512 : ℝ) ^ (-2 * alphaVal - k) ≤ (rem512Hi k : ℝ) / opScale := by
+  have h512_eq : (512 : ℝ) ^ (-2 * alphaVal) = (1 / 2097152 : ℝ) * (2 : ℝ) ^ (-(3 : ℝ) / 20) := by
+    have h1 : (512 : ℝ) = (2 : ℝ) ^ (9 : ℝ) := by norm_num
     rw [h1, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
-      show (7 : ℝ) * (-2 * alphaVal) = (-16 : ℝ) + (-(9 : ℝ) / 20) by norm_num [alphaVal],
+      show (9 : ℝ) * (-2 * alphaVal) = (-21 : ℝ) + (-(3 : ℝ) / 20) by norm_num [alphaVal],
       Real.rpow_add (by norm_num : (0 : ℝ) < 2),
-      show (-16 : ℝ) = -((16 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by norm_num), Real.rpow_natCast]
+      show (-21 : ℝ) = -((21 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by norm_num), Real.rpow_natCast]
     norm_num
-  have h2_neg9 : (2 : ℝ) ^ (-(9 : ℝ) / 20) ≤ 3 / 4 := by
-    have hpow : ((2 : ℝ) ^ (-(9 : ℝ) / 20)) ^ (20 : ℕ) ≤ (3 / 4 : ℝ) ^ (20 : ℕ) := by
+  have h2_neg3 : (2 : ℝ) ^ (-(3 : ℝ) / 20) ≤ 19 / 20 := by
+    have hpow : ((2 : ℝ) ^ (-(3 : ℝ) / 20)) ^ (20 : ℕ) ≤ (19 / 20 : ℝ) ^ (20 : ℕ) := by
       rw [← Real.rpow_natCast _ 20, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
-        show (-(9 : ℝ) / 20) * ((20 : ℕ) : ℝ) = -((9 : ℕ) : ℝ) by norm_num,
+        show (-(3 : ℝ) / 20) * ((20 : ℕ) : ℝ) = -((3 : ℕ) : ℝ) by norm_num,
         Real.rpow_neg (by norm_num), Real.rpow_natCast]
       norm_num
     have hrt := Real.rpow_le_rpow (pow_nonneg (Real.rpow_nonneg (by norm_num) _) 20) hpow (by norm_num : (0 : ℝ) ≤ 1 / 20)
     rw [← Real.rpow_natCast _ 20, ← Real.rpow_mul (Real.rpow_nonneg (by norm_num) _),
-      ← Real.rpow_natCast (3 / 4 : ℝ) 20, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3 / 4),
+      ← Real.rpow_natCast (19 / 20 : ℝ) 20, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 19 / 20),
       show ((20 : ℕ) : ℝ) * (1 / 20) = 1 by norm_num, Real.rpow_one, Real.rpow_one] at hrt
     exact hrt
-  have h128_base : (128 : ℝ) ^ (-2 * alphaVal) ≤ 3 / 262144 := by rw [h128_eq]; linarith
+  have h512_base : (512 : ℝ) ^ (-2 * alphaVal) ≤ 19 / 41943040 := by rw [h512_eq]; linarith
   have hk4 : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
   rcases hk4 with rfl | rfl | rfl | rfl
-  · simp only [Nat.cast_zero, add_zero, sub_zero, rem128Hi, opScale]
+  · simp only [Nat.cast_zero, add_zero, sub_zero, rem512Hi, opScale]
     have hα : (2 * alphaVal)⁻¹ = 20 / 47 := by norm_num [alphaVal]
     rw [hα]; linarith
   · rw [show (-2 * alphaVal - ((1 : Nat) : ℝ)) = -2 * alphaVal + (-1 : ℝ) by push_cast; ring,
-      Real.rpow_add (by norm_num : (0 : ℝ) < 128), Real.rpow_neg_one]
+      Real.rpow_add (by norm_num : (0 : ℝ) < 512), Real.rpow_neg_one]
     have hα : (2 * alphaVal + ((1 : Nat) : ℝ))⁻¹ = 20 / 67 := by norm_num [alphaVal]
-    rw [hα]; simp only [rem128Hi, opScale]; linarith
+    rw [hα]; simp only [rem512Hi, opScale]; linarith
   · rw [show (-2 * alphaVal - ((2 : Nat) : ℝ)) = -2 * alphaVal + (-((2 : ℕ) : ℝ)) by push_cast; ring,
-      Real.rpow_add (by norm_num : (0 : ℝ) < 128), Real.rpow_neg (by norm_num), Real.rpow_natCast]
+      Real.rpow_add (by norm_num : (0 : ℝ) < 512), Real.rpow_neg (by norm_num), Real.rpow_natCast]
     have hα : (2 * alphaVal + ((2 : Nat) : ℝ))⁻¹ = 20 / 87 := by norm_num [alphaVal]
-    rw [hα]; simp only [rem128Hi, opScale]; linarith
+    rw [hα]; simp only [rem512Hi, opScale]; linarith
   · rw [show (-2 * alphaVal - ((3 : Nat) : ℝ)) = -2 * alphaVal + (-((3 : ℕ) : ℝ)) by push_cast; ring,
-      Real.rpow_add (by norm_num : (0 : ℝ) < 128), Real.rpow_neg (by norm_num), Real.rpow_natCast]
+      Real.rpow_add (by norm_num : (0 : ℝ) < 512), Real.rpow_neg (by norm_num), Real.rpow_natCast]
     have hα : (2 * alphaVal + ((3 : Nat) : ℝ))⁻¹ = 20 / 107 := by norm_num [alphaVal]
-    rw [hα]; simp only [rem128Hi, opScale]; linarith
+    rw [hα]; simp only [rem512Hi, opScale]; linarith
 
 lemma tailEvalDeriv_sound {dNum dDen : Nat} (k : Nat) (hk : k ≤ 3) (hn : 0 < dNum) (hd : 0 < dDen)
     (ws : List Nat) (hv : tailValidNodes 0 ws = true) :
@@ -364,17 +371,17 @@ lemma tailEvalDeriv_sound {dNum dDen : Nat} (k : Nat) (hk : k ≤ 3) (hn : 0 < d
     (iv.1 : ℝ) / opScale ≤ tailDeriv k d ∧ tailDeriv k d ≤ (iv.2 : ℝ) / opScale := by
   have hd_pos : (0 : ℝ) < (dNum : ℝ) / dDen := by positivity
   have hsc : (0 : ℝ) < opScale := by dsimp [opScale]; positivity
-  have hf := tailFoldCM4_sound k hn hd ws 0 0 (rem128Hi k : Int) hv
-  have hsplit := tailWeight_split k hd_pos (by norm_num : (0 : ℝ) ≤ 128)
-  have hrem := tailWeight_remainder_le k hd_pos (by norm_num : (0 : ℝ) < 128)
-  have hrem_hi := rem128Hi_bound hk
-  set fold := tailFoldCM4 dNum dDen k 0 (rem128Hi k : Int) 0 ws
+  have hf := tailFoldCM4_sound k hn hd ws 0 0 (rem512Hi k : Int) hv
+  have hsplit := tailWeight_split k hd_pos (by norm_num : (0 : ℝ) ≤ 512)
+  have hrem := tailWeight_remainder_le k hd_pos (by norm_num : (0 : ℝ) < 512)
+  have hrem_hi := rem512Hi_bound hk
+  set fold := tailFoldCM4 dNum dDen k 0 (rem512Hi k : Int) 0 ws
   simp only [Nat.cast_zero, zero_div, sub_zero] at hf
   have hI_lo : (fold.1 : ℝ) / opScale ≤ ∫ w in Set.Ioi (0 : ℝ), tailWeight k ((dNum : ℝ) / dDen) w := by
     rw [hsplit]; linarith [hf.1, hrem.1]
   have hI_hi : (∫ w in Set.Ioi (0 : ℝ), tailWeight k ((dNum : ℝ) / dDen) w) ≤ (fold.2 : ℝ) / opScale := by
     rw [hsplit]
-    have hsub : ((fold.2 - (rem128Hi k : ℤ) : ℤ) : ℝ) / opScale = (fold.2 : ℝ) / opScale - (rem128Hi k : ℝ) / opScale := by
+    have hsub : ((fold.2 - (rem512Hi k : ℤ) : ℤ) : ℝ) / opScale = (fold.2 : ℝ) / opScale - (rem512Hi k : ℝ) / opScale := by
       push_cast; ring
     rw [hsub] at hf; linarith [hf.2, hrem.2, hrem_hi]
   have hpoch : ascPoch alphaVal k = (pochTailNum k : ℝ) / pochTailDen k := by

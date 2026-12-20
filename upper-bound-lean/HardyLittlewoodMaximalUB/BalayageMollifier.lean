@@ -107,7 +107,7 @@ lemma kCandMoll_contDiff {θ : ℝ} (hθ : 0 < θ) : ContDiff ℝ (⊤ : ℕ∞)
     (moll_contDiff θ) kCand_bound_l1.1.locallyIntegrable
 
 lemma kCand_hasCompactSupport : HasCompactSupport (fun p : ℝ × ℝ => kCand p.1 p.2) := by
-  let R₀ : ℝ := max rVal (134 * hVal)
+  let R₀ : ℝ := max rVal (162 * hVal)
   refine HasCompactSupport.of_support_subset_isCompact (isCompact_Icc.prod isCompact_Icc :
     IsCompact (Set.Icc (-R₀) R₀ ×ˢ Set.Icc (-R₀) R₀)) fun p hp => ?_
   by_contra hnot
@@ -120,7 +120,7 @@ lemma kCand_hasCompactSupport : HasCompactSupport (fun p : ℝ × ℝ => kCand p
     · left; exact h.trans_le (le_abs_self p.1)
     · right; linarith [neg_le_abs p.2]
     · right; exact h.trans_le (le_abs_self p.2)
-  have h134 : 134 * hVal ≤ |p.1| ∨ 134 * hVal ≤ |p.2| := by
+  have h162 : 162 * hVal ≤ |p.1| ∨ 162 * hVal ≤ |p.2| := by
     rcases hgt with h | h
     · left; exact le_trans (le_max_right _ _) h.le
     · right; exact le_trans (le_max_right _ _) h.le
@@ -129,7 +129,7 @@ lemma kCand_hasCompactSupport : HasCompactSupport (fun p : ℝ × ℝ => kCand p
     · exact lt_of_le_of_lt (le_max_left _ _) (lt_of_lt_of_le h (le_add_of_nonneg_right (abs_nonneg _)))
     · exact lt_of_le_of_lt (le_max_left _ _) (lt_of_lt_of_le h (le_add_of_nonneg_left (abs_nonneg _)))
   dsimp only [kCand, kRad]
-  rw [kSpline_zero_of_outside h134, ite_eq_right_of_eq_false _ _ (eq_false (not_le_of_gt hr_gt)),
+  rw [kSpline_zero_of_outside h162, ite_eq_right_of_eq_false _ _ (eq_false (not_le_of_gt hr_gt)),
     mul_zero, add_zero]
 
 lemma kCandMoll_hasCompactSupport {θ : ℝ} (hθ : 0 < θ) : HasCompactSupport (kCandMoll θ) :=

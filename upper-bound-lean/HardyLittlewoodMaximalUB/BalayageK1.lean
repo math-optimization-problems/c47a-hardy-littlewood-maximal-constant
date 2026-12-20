@@ -188,7 +188,7 @@ lemma kCand_bound_l1 :
       ∃ C_ball : ℝ, 0 < C_ball ∧ ∀ (z : ℝ × ℝ) (R : ℝ), 0 < R → R ≤ 1 →
         ∫ p in Metric.closedBall z R, |kCand p.1 p.2| ≤ C_ball * R ^ (2 - alphaVal) := by
   have hbox_sp : ∃ M_sp : ℝ, 0 ≤ M_sp ∧ ∀ p : ℝ × ℝ, |kSpline p.1 p.2| ≤ M_sp := by
-    let S := Set.Icc (-(134 * hVal)) (134 * hVal) ×ˢ Set.Icc (-(134 * hVal)) (134 * hVal)
+    let S := Set.Icc (-(162 * hVal)) (162 * hVal) ×ˢ Set.Icc (-(162 * hVal)) (162 * hVal)
     have hne : S.Nonempty := ⟨(0, 0), ⟨⟨by linarith [hVal_pos], by linarith [hVal_pos]⟩,
       ⟨by linarith [hVal_pos], by linarith [hVal_pos]⟩⟩⟩
     obtain ⟨p₀, _, hp₀⟩ := (isCompact_Icc.prod isCompact_Icc).exists_isMaxOn hne
@@ -196,7 +196,7 @@ lemma kCand_bound_l1 :
     refine ⟨|kSpline p₀.1 p₀.2|, abs_nonneg _, fun p => ?_⟩
     by_cases hp : p ∈ S
     · exact hp₀ hp
-    · have hgt : 134 * hVal ≤ |p.1| ∨ 134 * hVal ≤ |p.2| := by
+    · have hgt : 162 * hVal ≤ |p.1| ∨ 162 * hVal ≤ |p.2| := by
         rw [Set.mem_prod, not_and_or, Set.mem_Icc, Set.mem_Icc, not_and_or, not_and_or,
           not_le, not_le, not_le, not_le] at hp
         rcases hp with h | h <;> rcases h with h | h
@@ -209,7 +209,7 @@ lemma kCand_bound_l1 :
   obtain ⟨M_sp, hMsp0, hMsp⟩ := hbox_sp
   let c_rad : ℝ := (cRadNum : ℝ) / coeffDen
   have hcrad0 : 0 ≤ c_rad := by dsimp [c_rad]; positivity
-  let R₀ : ℝ := max rVal (134 * hVal)
+  let R₀ : ℝ := max rVal (162 * hVal)
   have hR₀ : 0 < R₀ := lt_of_lt_of_le rVal_pos (le_max_left _ _)
   let S₀ : Set (ℝ × ℝ) := Set.Icc (-R₀) R₀ ×ˢ Set.Icc (-R₀) R₀
   have hk_zero_out : ∀ p ∉ S₀, kCand p.1 p.2 = 0 := fun p hp => by
@@ -221,7 +221,7 @@ lemma kCand_bound_l1 :
       · left; exact h.trans_le (le_abs_self p.1)
       · right; linarith [neg_le_abs p.2]
       · right; exact h.trans_le (le_abs_self p.2)
-    have h134 : 134 * hVal ≤ |p.1| ∨ 134 * hVal ≤ |p.2| := by
+    have h162 : 162 * hVal ≤ |p.1| ∨ 162 * hVal ≤ |p.2| := by
       rcases hgt with h | h
       · left; exact le_trans (le_max_right _ _) h.le
       · right; exact le_trans (le_max_right _ _) h.le
@@ -230,7 +230,7 @@ lemma kCand_bound_l1 :
       · exact lt_of_le_of_lt (le_max_left _ _) (lt_of_lt_of_le h (le_add_of_nonneg_right (abs_nonneg _)))
       · exact lt_of_le_of_lt (le_max_left _ _) (lt_of_lt_of_le h (le_add_of_nonneg_left (abs_nonneg _)))
     dsimp only [kCand, kRad]
-    rw [kSpline_zero_of_outside h134, ite_eq_right_of_eq_false _ _ (eq_false (not_le_of_gt hr_gt)),
+    rw [kSpline_zero_of_outside h162, ite_eq_right_of_eq_false _ _ (eq_false (not_le_of_gt hr_gt)),
       mul_zero, add_zero]
   have hk_int_S₀ : IntegrableOn (fun p : ℝ × ℝ => kCand p.1 p.2) S₀ volume := by
     have hsp : IntegrableOn (fun p : ℝ × ℝ => kSpline p.1 p.2) S₀ volume :=
